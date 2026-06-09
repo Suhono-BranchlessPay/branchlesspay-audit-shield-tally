@@ -1,0 +1,9 @@
+;; BranchlessPay Audit Shield — Configuration (copy and edit)
+;; 1. Copy this file locally (do not commit real license keys)
+;; 2. Set BPLicenseKey to your Bearer token from branchlesspay.com
+;; 3. Load AFTER BranchlessPay.tdl in TDL Configuration
+
+[System: Formula]
+    BPLicenseKey : "bp_test_verry_YOUR_TOKEN_HERE"
+    BPCurrencyDefault : "INR"
+    BPApiUrl : "https://branchlesspay.com/api/v1/anchor"

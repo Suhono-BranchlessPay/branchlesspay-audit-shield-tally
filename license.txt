@@ -1,0 +1,6 @@
+Odoo Proprietary License v1.0 (OPL-1)
+
+Copyright (c) 2026 Branchlesspay, Inc.
+
+This software is proprietary to Branchlesspay, Inc.
+See https://branchlesspay.com for licensing terms.

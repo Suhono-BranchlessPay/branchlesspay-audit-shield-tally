@@ -1,0 +1,11 @@
+# Local Tally config with real license keys
+BranchlessPay_Config.local.tdl
+config/license.ini
+*.local.tdl
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
