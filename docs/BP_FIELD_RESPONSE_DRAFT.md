@@ -20,7 +20,7 @@ Thank you for the field requirements and pilot-readiness review. We upgraded the
 |--------------|----------------|
 | Weak `reference_id` | `SAL-000006`, `PUR-000001`, … (type prefix + 6-digit number) |
 | Date-only timestamp | `voucher_date` + `anchor_time` (ISO UTC) |
-| No company info | `metadata.company_name` + optional `company_id` (GSTIN) from config |
+| No company info | `metadata.company_name` + verify-page keys (`business_name`, `business_address`, `pos_system`, `location_id`) + top-level `business` object |
 | No hash | Client `content_hash` (SHA-256, canonical JSON) |
 | Thin metadata | `voucher_no`, `voucher_type`, `party_name`, `erp`, `company_name` |
 
@@ -64,7 +64,7 @@ Thank you for the field requirements and pilot-readiness review. We upgraded the
 
 | Requirement | Gap | Request |
 |-------------|-----|---------|
-| **Original Voucher Data** | Verify page shows Amount `—`, Business fields empty, Currency USD (not INR 111) despite metadata in POST | Render `metadata` + top-level amount/currency on verify page |
+| **Original Voucher Data** | Business Information panel may still be empty until BP maps Tally keys (see [BP_VERIFY_PAGE_MAPPING.md](BP_VERIFY_PAGE_MAPPING.md)) | Map `business_name`, `business_address`, `pos_system`, `location_id` from POST payload to verify UI |
 | **Batch Integrity Score** | Not present; Merkle shows single TX | Define API field + verify UI for Tally (non-batched) anchors |
 | **Tampered / Untampered** | No explicit label; only VERIFIED badge | Implement using canonical model in [CANONICAL_INTEGRITY.md](CANONICAL_INTEGRITY.md) — Tally sidecar now provides local proof via `verify_integrity.ps1` |
 | **Hash / dual truth** | Client `canonical_json` hash ≠ server hash (PLATFORM_MISMATCH) | **Deploy Option B** — `docs/BP_OPTION_B_HASH.md`: server validates `SHA256(canonical_json)`, stores same hash, no recompute |

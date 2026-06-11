@@ -15,6 +15,9 @@ param(
     [string]$Date = (Get-Date -Format "yyyy-MM-dd"),
     [string]$CompanyName,
     [string]$CompanyId,
+    [string]$CompanyAddress,
+    [string]$PosSystem,
+    [string]$LocationId,
     [string]$Token,
     [string]$ApiUrl = "https://branchlesspay.com/api/v1/anchor",
     [switch]$AllowPlatformMismatch
@@ -38,8 +41,23 @@ if ([string]::IsNullOrWhiteSpace($CompanyName) -and $bpConfig.company_name) {
 if ([string]::IsNullOrWhiteSpace($CompanyId) -and $bpConfig.company_id) {
     $CompanyId = $bpConfig.company_id
 }
+if ([string]::IsNullOrWhiteSpace($CompanyAddress) -and $bpConfig.company_address) {
+    $CompanyAddress = $bpConfig.company_address
+}
+if ([string]::IsNullOrWhiteSpace($PosSystem) -and $bpConfig.pos_system) {
+    $PosSystem = $bpConfig.pos_system
+}
+if ([string]::IsNullOrWhiteSpace($LocationId) -and $bpConfig.location_id) {
+    $LocationId = $bpConfig.location_id
+}
 if ([string]::IsNullOrWhiteSpace($CompanyName)) {
     $CompanyName = "BranchlessPay Inc"
+}
+if ([string]::IsNullOrWhiteSpace($PosSystem)) {
+    $PosSystem = "Tally Prime"
+}
+if ([string]::IsNullOrWhiteSpace($CompanyAddress)) {
+    $CompanyAddress = "India"
 }
 
 if ([string]::IsNullOrWhiteSpace($Token) -or $Token -like "*YOUR_TOKEN_HERE*") {
@@ -54,7 +72,10 @@ $payload = New-BPAnchorPayload `
     -Currency $Currency `
     -VoucherDate $Date `
     -CompanyName $CompanyName `
-    -CompanyId $CompanyId
+    -CompanyId $CompanyId `
+    -CompanyAddress $CompanyAddress `
+    -PosSystem $PosSystem `
+    -LocationId $LocationId
 
 $json = ConvertTo-BPJsonObject -Dictionary $payload
 $headers = @{
@@ -76,7 +97,7 @@ Write-Host "  platform:       $($alignment.verdict)" -ForegroundColor $(if ($ali
 if (-not $alignment.match) {
     Write-Host "    client: $($alignment.client_hash)"
     Write-Host "    server: $($alignment.server_hash)"
-    Write-Host "    BP must deploy Option B — docs/BP_OPTION_B_HASH.md"
+    Write-Host "    BP must deploy Option B - see docs/BP_OPTION_B_HASH.md"
     if (-not $AllowPlatformMismatch) {
         throw "PLATFORM_MISMATCH: client hash != server hash. Re-run with -AllowPlatformMismatch for legacy API, or deploy server Option B."
     }

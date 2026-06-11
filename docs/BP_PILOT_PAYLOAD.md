@@ -10,7 +10,7 @@ Target: audit-ready anchors for Tally multi-company India pilots (not PoC-only).
 |-------------|-----------|
 | `reference_id: "6"` collides across voucher types | `SAL-000006`, `PUR-000001`, `PAY-000001`, … |
 | `timestamp` date-only blurs voucher vs anchor time | `voucher_date` + `anchor_time` (ISO UTC) |
-| No company context | `metadata.company_name` + optional `company_id` (GSTIN) |
+| No company context | `metadata.company_name` + verify-page keys (`business_name`, `business_address`, `pos_system`, `location_id`) |
 | No integrity proof | Client `content_hash` (SHA-256, canonical JSON) |
 | Thin metadata | `voucher_no`, `voucher_type`, `party_name`, `erp` |
 
@@ -29,11 +29,25 @@ Prefix map: Sales `SAL`, Purchase `PUR`, Payment `PAY`, Receipt `REC`, Journal `
   "amount": 111,
   "currency": "INR",
   "content_hash": "<sha256-hex>",
+  "business_name": "BranchlessPay Inc",
+  "business_address": "123 MG Road, Bengaluru, India",
+  "pos_system": "Tally Prime",
+  "location_id": "29ABCDE1234F1Z5",
+  "business": {
+    "name": "BranchlessPay Inc",
+    "address": "123 MG Road, Bengaluru, India",
+    "pos_system": "Tally Prime",
+    "location_id": "29ABCDE1234F1Z5"
+  },
   "metadata": {
     "erp": "tally",
     "voucher_type": "Sales",
     "voucher_no": "SAL-000006",
     "party_name": "Karera AR",
+    "business_name": "BranchlessPay Inc",
+    "business_address": "123 MG Road, Bengaluru, India",
+    "pos_system": "Tally Prime",
+    "location_id": "29ABCDE1234F1Z5",
     "company_name": "BranchlessPay Inc",
     "company_id": "29ABCDE1234F1Z5"
   },
@@ -72,8 +86,11 @@ Notes:
 ## Config (`BranchlessPay_Config.tdl`)
 
 ```
-BPCompanyName : "ABC Trading Pvt Ltd"
-BPCompanyId   : "29ABCDE1234F1Z5"
+BPCompanyName    : "ABC Trading Pvt Ltd"
+BPCompanyId      : "29ABCDE1234F1Z5"
+BPCompanyAddress : "123 MG Road, Bengaluru, Karnataka, India"
+BPPosSystem      : "Tally Prime"
+BPLocationId     : ""
 BPCurrencyDefault : "INR"
 ```
 

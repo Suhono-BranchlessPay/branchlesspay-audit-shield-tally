@@ -47,6 +47,9 @@ function Get-BPConfigFromTdl {
     $result = [ordered]@{
         company_name = ""
         company_id = ""
+        company_address = ""
+        pos_system = "Tally Prime"
+        location_id = ""
         currency = "INR"
         token = ""
     }
@@ -57,8 +60,23 @@ function Get-BPConfigFromTdl {
     if ($configText -match 'BPLicenseKey\s*:\s*"([^"]+)"') { $result.token = $Matches[1] }
     if ($configText -match 'BPCompanyName\s*:\s*"([^"]+)"') { $result.company_name = $Matches[1] }
     if ($configText -match 'BPCompanyId\s*:\s*"([^"]+)"') { $result.company_id = $Matches[1] }
+    if ($configText -match 'BPCompanyAddress\s*:\s*"([^"]+)"') { $result.company_address = $Matches[1] }
+    if ($configText -match 'BPPosSystem\s*:\s*"([^"]+)"') { $result.pos_system = $Matches[1] }
+    if ($configText -match 'BPLocationId\s*:\s*"([^"]+)"') { $result.location_id = $Matches[1] }
     if ($configText -match 'BPCurrencyDefault\s*:\s*"([^"]+)"') { $result.currency = $Matches[1] }
     return $result
+}
+
+function Resolve-BPLocationId {
+    param(
+        [string]$LocationId,
+        [string]$CompanyId,
+        [string]$CompanyName
+    )
+    if (-not [string]::IsNullOrWhiteSpace($LocationId)) { return $LocationId.Trim() }
+    if (-not [string]::IsNullOrWhiteSpace($CompanyId)) { return $CompanyId.Trim() }
+    if (-not [string]::IsNullOrWhiteSpace($CompanyName)) { return $CompanyName.Trim() }
+    return "TALLY-LOCAL"
 }
 
 function Resolve-BPConfigPath {
@@ -168,9 +186,17 @@ function New-BPAnchorPayload {
         [string]$VoucherDate,
         [string]$CompanyName = "",
         [string]$CompanyId = "",
+        [string]$CompanyAddress = "",
+        [string]$PosSystem = "Tally Prime",
+        [string]$LocationId = "",
         [string]$AnchorTimeUtc,
-        [string]$EventType = "tally_voucher_saved"
+        [string]$EventType = "tally_voucher_saved",
+        [switch]$IncludeBusinessFields
     )
+
+    if (-not $PSBoundParameters.ContainsKey("IncludeBusinessFields")) {
+        $IncludeBusinessFields = $true
+    }
 
     $rawNumber = if (-not [string]::IsNullOrWhiteSpace($VoucherNumber)) { $VoucherNumber } else { $ReferenceId }
     if ([string]::IsNullOrWhiteSpace($rawNumber)) {
@@ -202,6 +228,25 @@ function New-BPAnchorPayload {
         currency = $Currency
         metadata = $metadata
         timestamp = $AnchorTimeUtc
+    }
+
+    if ($IncludeBusinessFields) {
+        $location = Resolve-BPLocationId -LocationId $LocationId -CompanyId $CompanyId -CompanyName $CompanyName
+        $metadata.business_address = $CompanyAddress
+        $metadata.business_name = $CompanyName
+        $metadata.location_id = $location
+        $metadata.pos_system = $PosSystem
+
+        $payload.business = [ordered]@{
+            address = $CompanyAddress
+            location_id = $location
+            name = $CompanyName
+            pos_system = $PosSystem
+        }
+        $payload.business_address = $CompanyAddress
+        $payload.business_name = $CompanyName
+        $payload.location_id = $location
+        $payload.pos_system = $PosSystem
     }
 
     return Set-BPIntegrityFields -Payload $payload

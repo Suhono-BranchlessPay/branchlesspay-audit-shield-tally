@@ -1,0 +1,41 @@
+﻿{
+    "schema_version":  "2",
+    "hash_algorithm":  "SHA256",
+    "anchor_id":  "9e6361c8-a556-4599-b5ab-c7928f356b54",
+    "voucher_no":  "SAL-000006",
+    "canonical_json":  "{\"amount\": 111.0, \"anchor_time\": \"2026-06-11T07:05:44.732Z\", \"business\": {\"address\": \"BranchlessPay Inc, India\", \"location_id\": \"BranchlessPay Inc\", \"name\": \"BranchlessPay Inc\", \"pos_system\": \"Tally Prime\"}, \"business_address\": \"BranchlessPay Inc, India\", \"business_name\": \"BranchlessPay Inc\", \"currency\": \"INR\", \"event_type\": \"tally_voucher_saved\", \"location_id\": \"BranchlessPay Inc\", \"metadata\": {\"business_address\": \"BranchlessPay Inc, India\", \"business_name\": \"BranchlessPay Inc\", \"company_name\": \"BranchlessPay Inc\", \"erp\": \"tally\", \"location_id\": \"BranchlessPay Inc\", \"party_name\": \"Karera AR\", \"pos_system\": \"Tally Prime\", \"voucher_no\": \"SAL-000006\", \"voucher_type\": \"Sales\"}, \"pos_system\": \"Tally Prime\", \"reference_id\": \"SAL-000006\", \"timestamp\": \"2026-06-11T07:05:44.732Z\", \"voucher_date\": \"2026-04-01\"}",
+    "content_hash":  "25746bcbf9e5821b7fd90328a7ad9fd381a312c6e5e6b93857ad603c655738ac",
+    "server_content_hash":  "25746bcbf9e5821b7fd90328a7ad9fd381a312c6e5e6b93857ad603c655738ac",
+    "platform_alignment":  "PLATFORM_ALIGNED",
+    "payload":  {
+                    "event_type":  "tally_voucher_saved",
+                    "reference_id":  "SAL-000006",
+                    "voucher_date":  "2026-04-01",
+                    "anchor_time":  "2026-06-11T07:05:44.732Z",
+                    "amount":  111,
+                    "business":  {
+                                     "address":  "BranchlessPay Inc, India",
+                                     "location_id":  "BranchlessPay Inc",
+                                     "name":  "BranchlessPay Inc",
+                                     "pos_system":  "Tally Prime"
+                                 },
+                    "business_address":  "BranchlessPay Inc, India",
+                    "business_name":  "BranchlessPay Inc",
+                    "currency":  "INR",
+                    "location_id":  "BranchlessPay Inc",
+                    "metadata":  {
+                                     "business_address":  "BranchlessPay Inc, India",
+                                     "business_name":  "BranchlessPay Inc",
+                                     "company_name":  "BranchlessPay Inc",
+                                     "erp":  "tally",
+                                     "location_id":  "BranchlessPay Inc",
+                                     "party_name":  "Karera AR",
+                                     "pos_system":  "Tally Prime",
+                                     "voucher_no":  "SAL-000006",
+                                     "voucher_type":  "Sales"
+                                 },
+                    "pos_system":  "Tally Prime",
+                    "timestamp":  "2026-06-11T07:05:44.732Z"
+                },
+    "saved_at_utc":  "2026-06-11T07:05:46.064Z"
+}

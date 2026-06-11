@@ -57,6 +57,7 @@ $scriptNames = @(
     "verify_integrity.ps1",
     "test_canonical_selftest.ps1",
     "test_hash_alignment.ps1",
+    "verify_canonical_test_vector.mjs",
     "backfill_integrity_manifests.ps1",
     "sync_daybook_from_tally.ps1",
     "start_json_shim.ps1",

@@ -1,12 +1,22 @@
-# Option B — Single canonical truth (compliance-grade)
+# Option B — Single canonical truth (compliance-grade, **additive**)
 
-**Decision:** One official hash. No dual truth.
+**Decision:** One official hash when `canonical_json` is present. Legacy clients unchanged.
 
 ```
-Client canonical_json  →  SHA256  →  content_hash
-Server canonical_json  →  SHA256  →  content_hash   (must match)
-Verify page            →  content_hash               (must match)
+POST without canonical_json  →  Legacy handler (Square, Odoo, ERPNext)
+POST with canonical_json     →  Option B: SHA256(canonical_json) = content_hash
 ```
+
+---
+
+## Additive routing (server)
+
+| Request has `canonical_json`? | Handler | Affected integrations |
+|------------------------------|---------|------------------------|
+| **No** | Legacy — existing hash logic | Square, Odoo, ERPNext, all prior anchors |
+| **Yes** | Option B — validate & store `canonical_json` | Tally pilot, new compliance clients only |
+
+**Rule:** Never require `canonical_json` on existing integrations. Never change stored hashes for records created without Option B.
 
 ---
 
@@ -29,7 +39,7 @@ Verify page            →  content_hash               (must match)
   },
   "timestamp": "2026-06-11T05:40:56.017Z",
   "canonical_json": "{\"amount\": 111.0, \"anchor_time\": \"2026-06-11T05:40:56.017Z\", ...}",
-  "content_hash": "64c24baba4592d5f66a66628c58a9dc9829120f89ffb99c6ab6b2685a43b024a",
+  "content_hash": "da4502b0ebb1d360db7a303b18c84746bfc2fba5b61f6398842a2f57ad12ed2a",
   "hash_algorithm": "SHA256"
 }
 ```
@@ -61,24 +71,30 @@ Verify page            →  content_hash               (must match)
 | Hash input | All POST fields **except** `content_hash`, `canonical_json`, `hash_algorithm` |
 | Amounts | JSON floats (`111.0`, `1234.0`) |
 
-Reference: `src/branchlesspay_core/branchlesspay_core/canonical.py`
+Reference: `src/branchlesspay_core/branchlesspay_core/canonical.py`  
+Test vector: [CANONICAL_TEST_VECTOR.md](CANONICAL_TEST_VECTOR.md)
 
 ---
 
 ## Server reference (Python)
 
 ```python
-import hashlib
-import json
+def handle_anchor_post(body: dict) -> dict:
+    if body.get("canonical_json"):
+        return handle_option_b(body)   # Tally pilot / new clients
+    return handle_legacy(body)       # Square, Odoo, ERPNext — unchanged
 
-def verify_and_store_anchor(request_body: dict) -> dict:
+
+def handle_option_b(request_body: dict) -> dict:
+    import hashlib
+    import json
+
     cj = request_body["canonical_json"]
     claimed = request_body["content_hash"]
     if hashlib.sha256(cj.encode("utf-8")).hexdigest() != claimed:
         raise ValueError("content_hash does not match canonical_json")
 
     obj = json.loads(cj)
-  # optional: assert obj fields match request_body denormalized fields
     anchor_id = create_anchor(
         canonical_json=cj,
         content_hash=claimed,

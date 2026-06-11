@@ -1,0 +1,19 @@
+{
+  "schema_version": "1",
+  "description": "Official Option B test vector — SAL-000006 pilot. Python, Node.js, and PowerShell must produce identical SHA256.",
+  "hash_algorithm": "SHA256",
+  "serialization": "json.dumps(obj, sort_keys=true, ensure_ascii=false, separators=[', ', ': '])",
+  "canonical_json": "{\"amount\": 111.0, \"anchor_time\": \"2026-06-11T05:40:56.017Z\", \"currency\": \"INR\", \"event_type\": \"tally_voucher_saved\", \"metadata\": {\"company_name\": \"BranchlessPay Inc\", \"erp\": \"tally\", \"party_name\": \"Karera AR\", \"voucher_no\": \"SAL-000006\", \"voucher_type\": \"Sales\"}, \"reference_id\": \"SAL-000006\", \"timestamp\": \"2026-06-11T05:40:56.017Z\", \"voucher_date\": \"2026-04-01\"}",
+  "content_hash": "da4502b0ebb1d360db7a303b18c84746bfc2fba5b61f6398842a2f57ad12ed2a",
+  "hash_input_excludes": ["content_hash", "canonical_json", "hash_algorithm"],
+  "source_voucher": {
+    "voucher_no": "SAL-000006",
+    "voucher_type": "Sales",
+    "party_name": "Karera AR",
+    "amount": 111.0,
+    "currency": "INR",
+    "voucher_date": "2026-04-01",
+    "anchor_time": "2026-06-11T05:40:56.017Z",
+    "company_name": "BranchlessPay Inc"
+  }
+}

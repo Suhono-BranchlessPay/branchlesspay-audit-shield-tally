@@ -17,6 +17,7 @@ Spec: [BP_PILOT_PAYLOAD.md](BP_PILOT_PAYLOAD.md)
 | Anchor time | `anchor_time` (ISO UTC at POST) | `2026-06-11T05:39:07.302Z` |
 | Amount / currency | top-level | `111`, `INR` |
 | Company | `metadata.company_name`, optional `company_id` | `BranchlessPay Inc` |
+| Verify Business panel | `business_name`, `business_address`, `pos_system`, `location_id` (+ top-level + `business` object) | See [BP_VERIFY_PAGE_MAPPING.md](BP_VERIFY_PAGE_MAPPING.md) |
 | Integrity hash | `content_hash` (client SHA-256) | pre-POST |
 | Rich metadata | `voucher_no`, `voucher_type`, `party_name`, `erp` | see pilot doc |
 

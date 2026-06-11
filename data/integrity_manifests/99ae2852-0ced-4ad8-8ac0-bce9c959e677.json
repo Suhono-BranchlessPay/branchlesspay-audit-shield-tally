@@ -1,0 +1,41 @@
+﻿{
+    "schema_version":  "2",
+    "hash_algorithm":  "SHA256",
+    "anchor_id":  "99ae2852-0ced-4ad8-8ac0-bce9c959e677",
+    "voucher_no":  "SAL-000006",
+    "canonical_json":  "{\"amount\": 111.0, \"anchor_time\": \"2026-06-11T23:28:23.335Z\", \"business\": {\"address\": \"BranchlessPay Inc, India\", \"location_id\": \"BranchlessPay Inc\", \"name\": \"BranchlessPay Inc\", \"pos_system\": \"Tally Prime\"}, \"business_address\": \"BranchlessPay Inc, India\", \"business_name\": \"BranchlessPay Inc\", \"currency\": \"INR\", \"event_type\": \"tally_voucher_saved\", \"location_id\": \"BranchlessPay Inc\", \"metadata\": {\"business_address\": \"BranchlessPay Inc, India\", \"business_name\": \"BranchlessPay Inc\", \"company_name\": \"BranchlessPay Inc\", \"erp\": \"tally\", \"location_id\": \"BranchlessPay Inc\", \"party_name\": \"Karera AR\", \"pos_system\": \"Tally Prime\", \"voucher_no\": \"SAL-000006\", \"voucher_type\": \"Sales\"}, \"pos_system\": \"Tally Prime\", \"reference_id\": \"SAL-000006\", \"timestamp\": \"2026-06-11T23:28:23.335Z\", \"voucher_date\": \"2026-04-01\"}",
+    "content_hash":  "a3c00cd33a8c2a108dddb9ff5ec06809776188415f0d083d30022d44ebddf551",
+    "server_content_hash":  "a3c00cd33a8c2a108dddb9ff5ec06809776188415f0d083d30022d44ebddf551",
+    "platform_alignment":  "PLATFORM_ALIGNED",
+    "payload":  {
+                    "event_type":  "tally_voucher_saved",
+                    "reference_id":  "SAL-000006",
+                    "voucher_date":  "2026-04-01",
+                    "anchor_time":  "2026-06-11T23:28:23.335Z",
+                    "amount":  111,
+                    "currency":  "INR",
+                    "metadata":  {
+                                     "company_name":  "BranchlessPay Inc",
+                                     "erp":  "tally",
+                                     "party_name":  "Karera AR",
+                                     "voucher_no":  "SAL-000006",
+                                     "voucher_type":  "Sales",
+                                     "business_address":  "BranchlessPay Inc, India",
+                                     "business_name":  "BranchlessPay Inc",
+                                     "location_id":  "BranchlessPay Inc",
+                                     "pos_system":  "Tally Prime"
+                                 },
+                    "timestamp":  "2026-06-11T23:28:23.335Z",
+                    "business":  {
+                                     "address":  "BranchlessPay Inc, India",
+                                     "location_id":  "BranchlessPay Inc",
+                                     "name":  "BranchlessPay Inc",
+                                     "pos_system":  "Tally Prime"
+                                 },
+                    "business_address":  "BranchlessPay Inc, India",
+                    "business_name":  "BranchlessPay Inc",
+                    "location_id":  "BranchlessPay Inc",
+                    "pos_system":  "Tally Prime"
+                },
+    "saved_at_utc":  "2026-06-11T23:28:24.704Z"
+}

@@ -8,6 +8,9 @@
     BPCurrencyDefault : "INR"
     BPCompanyName : "BranchlessPay Inc"
     BPCompanyId : ""
+    BPCompanyAddress : "BranchlessPay Inc, India"
+    BPPosSystem : "Tally Prime"
+    BPLocationId : ""
     ;; M1 default: use the local JSON shim to avoid TallyPrime direct HTTPS hangs.
     ;; Run scripts\start_json_shim.ps1 before testing from Tally.
     BPApiUrl : "http://127.0.0.1:8787/anchor"
