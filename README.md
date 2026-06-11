@@ -12,7 +12,9 @@ Immutable audit trail for Tally Prime vouchers — SHA-256 hash anchored to Bran
 | M1 status | **Verified** — [example verify page](https://branchlesspay.com/verify/160646d2-a9ff-474d-9d3e-84c3bd297d04) |
 | Hindi guide | [README.hi.md](README.hi.md) |
 
-**Start here:** [docs/PROJECT_GUIDE.md](docs/PROJECT_GUIDE.md) (step-by-step, Indonesian) · [docs/PROJECT_GUIDE_EN.md](docs/PROJECT_GUIDE_EN.md) · [docs/INDEX.md](docs/INDEX.md)
+**Internal review:** Do **not** publish ZIP or branchlesspay.com/in until PM approves — [docs/REVIEW_WORKFLOW.md](docs/REVIEW_WORKFLOW.md)
+
+**Push private repo:** [docs/PUSH_TO_GITHUB.md](docs/PUSH_TO_GITHUB.md)
 
 ---
 
