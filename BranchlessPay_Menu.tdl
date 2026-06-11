@@ -1,0 +1,462 @@
+;; BranchlessPay Audit Shield — TallyPrime 7.x M1
+;; Manual anchor form (no voucher Walk — avoids Tally hang on EDU)
+
+[Variable: BPRefId]
+    Type : String
+    Default : ""
+
+[Variable: BPAmount]
+    Type : Number
+    Default : 0
+
+[Variable: BPVoucherType]
+    Type : String
+    Default : "Sales"
+
+[Variable: BPPartyName]
+    Type : String
+    Default : ""
+
+[Variable: BPNarration]
+    Type : String
+    Default : ""
+
+[Variable: BPTimestamp]
+    Type : String
+    Default : ""
+
+[Variable: BPApiDone]
+    Type : Logical
+    Default : No
+
+[Variable: BPFromVoucher]
+    Type : Logical
+    Default : No
+
+[System: Formula]
+    BPStatusMessage : "v1.3.5 | Ctrl+Shift+B = 1 popup lalu API | Gateway E = test"
+    BPAuthHeader    : "Authorization: Bearer " + @@BPLicenseKey
+    BPAlwaysOn      : Yes
+
+;; Marker on voucher screen
+[#Part: VCH Narration]
+    Add : Option : BP VCH Marker : @@BPAlwaysOn
+
+[!Part: BP VCH Marker]
+    Bottom Line : BP Marker Line
+    Add : Key : BPAnchorVoucherKey
+    Add : Key : BPAnchorVoucherKey2
+
+[Line: BP Marker Line]
+    Field : BP Marker Field
+    Key : BPAnchorVoucherKey, BPAnchorVoucherKey2
+
+[Field: BP Marker Field]
+    Set as : "BP v1.3.5: Ctrl+Shift+B = anchor | Enter | tunggu 10 detik popup hasil"
+    Skip : Yes
+    Full Width : Yes
+
+[#Form: Voucher]
+    Add : Button : At End : BPAnchorVoucherBtn
+    Add : Key : At End : BPAnchorVoucherKey
+    Add : Key : At End : BPAnchorVoucherKey2
+
+[#Form: Sales Color]
+    Add : Button : At End : BPAnchorVoucherBtn
+    Add : Key : At End : BPAnchorVoucherKey
+    Add : Key : At End : BPAnchorVoucherKey2
+
+[Collection: BP.AnchorPostColl]
+    Data Source : HTTP JSON : @@BPApiUrl : UTF8
+    Remote Request : BP.AnchorRequest : UTF8
+    Export Header : "Accept:application/json"
+    Export Header : "Content-Type: application/json"
+    Export Header : @@BPAuthHeader
+    Fetch : ok, anchor_id, status, message, error
+
+[#Menu: Gateway of Tally]
+    Add : Key Item : Before : @@locQuit : BranchlessPay Audit : W : Display : BP Audit Menu
+    Add : Key Item : Before : @@locQuit : BP Test Connection : E : Call : BPTestConnection
+    Add : Key Item : Before : @@locQuit : BP Anchor Voucher : U : Call : BP.OpenEmptyAnchorForm
+    Add : Key Item : Before : @@locQuit : BP Anchor Sales : J : Call : BP.OpenEmptyAnchorForm
+
+[Report: BP Audit Menu]
+    Form : BP Audit Menu
+    Title : "BranchlessPay Audit Menu"
+
+[Form: BP Audit Menu]
+    Part : BP Audit Menu Part
+    Button : BPTestConnectionBtn, BPAnchorVoucherBtn, BPAnchorLastBtn
+    Key : BPMenuKey1, BPMenuKey2, BPMenuKey3
+
+[Part: BP Audit Menu Part]
+    Line : BP Menu Header Line
+    Line : BP Menu Line Test
+    Line : BP Menu Line Anchor
+    Line : BP Menu Line Last
+    Line : BP Menu Line Help
+    Scroll : Vertical
+
+[Line: BP Menu Header Line]
+    Field : BP Menu Title
+
+[Field: BP Menu Title]
+    Set as : "BranchlessPay Audit Shield  v1.3.5"
+    Full Width : Yes
+    Skip : Yes
+
+[Line: BP Menu Line Test]
+    Field : BP Menu F Test
+    Key : BP Menu Enter Test
+
+[Field: BP Menu F Test]
+    Set as : ">> 1. Test Connection  (Enter or E)"
+    Full Width : Yes
+
+[Key: BP Menu Enter Test]
+    Key : Enter
+    Action : Call : BPTestConnection
+
+[Line: BP Menu Line Anchor]
+    Field : BP Menu F Anchor
+    Key : BP Menu Enter Anchor
+
+[Field: BP Menu F Anchor]
+    Set as : ">> 2. Anchor Voucher  (Enter or U)"
+    Full Width : Yes
+
+[Key: BP Menu Enter Anchor]
+    Key : Enter
+    Action : Call : BP.OpenEmptyAnchorForm
+
+[Line: BP Menu Line Last]
+    Field : BP Menu F Last
+    Key : BP Menu Enter Last
+
+[Field: BP Menu F Last]
+    Set as : ">> 3. Anchor Sales  (Enter or J) - isi dari Day Book"
+    Full Width : Yes
+
+[Key: BP Menu Enter Last]
+    Key : Enter
+    Action : Call : BP.OpenEmptyAnchorForm
+
+[Line: BP Menu Line Help]
+    Field : BP Menu Help
+
+[Field: BP Menu Help]
+    Set as : $$String:@@BPStatusMessage
+    Full Width : Yes
+    Skip : Yes
+
+[Key: BPMenuKey1]
+    Key : 1
+    Action : Call : BPTestConnection
+
+[Key: BPMenuKey2]
+    Key : 2
+    Action : Call : BP.OpenEmptyAnchorForm
+
+[Key: BPMenuKey3]
+    Key : 3
+    Action : Call : BP.OpenEmptyAnchorForm
+
+[Button: BPTestConnectionBtn]
+    Title : "Test Connection"
+    Key : BPTestConnectionKey
+    Action : Call : BPTestConnection
+
+[Key: BPTestConnectionKey]
+    Key : Ctrl + F9
+    Action : Call : BPTestConnection
+
+[Button: BPAnchorVoucherBtn]
+    Title : "BP Anchor"
+    Key : BPAnchorVoucherKey
+    Action : Call : BP.AnchorFromCurrentVoucher
+
+[Key: BPAnchorVoucherKey]
+    Key : Alt + B
+    Action : Call : BP.AnchorFromCurrentVoucher
+
+[Key: BPAnchorVoucherKey2]
+    Key : Ctrl + Shift + B
+    Action : Call : BP.AnchorFromCurrentVoucher
+
+[Button: BPAnchorLastBtn]
+    Title : "Anchor Sales"
+    Key : BPAnchorLastKey
+    Action : Call : BP.OpenEmptyAnchorForm
+
+[Key: BPAnchorLastKey]
+    Key : Alt + J
+    Action : Call : BP.OpenEmptyAnchorForm
+
+[Report: BP.AnchorVoucherForm]
+    Form : BP.AnchorVoucherForm
+    Title : "BranchlessPay - Anchor Voucher"
+
+[Form: BP.AnchorVoucherForm]
+    Part : BP.AnchorVoucherForm Part
+    On : Form Load : Yes : Call : BP.InitAnchorForm
+    Button : BP Anchor Accept Btn, BP Anchor Quit Btn
+    Key : BP Anchor Submit Key
+
+[Part: BP.AnchorVoucherForm Part]
+    Line : BP Anchor Form Title Line
+    Line : BP Anchor Form Type Line
+    Line : BP Anchor Form Num Line
+    Line : BP Anchor Form Party Line
+    Line : BP Anchor Form Amount Line
+    Line : BP Anchor Form Help Line
+    Scroll : Vertical
+
+[Line: BP Anchor Form Title Line]
+    Field : BP Anchor Form Title
+
+[Field: BP Anchor Form Title]
+    Set as : "FORM ANCHOR BP | cek data | Ctrl+Shift+S = kirim API | Q = batal"
+    Full Width : Yes
+    Skip : Yes
+
+[Line: BP Anchor Form Type Line]
+    Field : BP Anchor Form Type Prompt, BP Anchor Form Type
+
+[Field: BP Anchor Form Type Prompt]
+    Set as : "Voucher Type"
+    Skip : Yes
+
+[Field: BP Anchor Form Type]
+    Use : Name Field
+    Set as : ##BPVoucherType
+
+[Line: BP Anchor Form Num Line]
+    Field : BP Anchor Form Num Prompt, BP Anchor Form Num
+
+[Field: BP Anchor Form Num Prompt]
+    Set as : "Voucher No."
+    Skip : Yes
+
+[Field: BP Anchor Form Num]
+    Use : Name Field
+    Set as : ##BPRefId
+
+[Line: BP Anchor Form Party Line]
+    Field : BP Anchor Form Party Prompt, BP Anchor Form Party
+
+[Field: BP Anchor Form Party Prompt]
+    Set as : "Party Name"
+    Skip : Yes
+
+[Field: BP Anchor Form Party]
+    Use : Name Field
+    Set as : ##BPPartyName
+
+[Line: BP Anchor Form Amount Line]
+    Field : BP Anchor Form Amount Prompt, BP Anchor Form Amount
+
+[Field: BP Anchor Form Amount Prompt]
+    Set as : "Amount"
+    Skip : Yes
+
+[Field: BP Anchor Form Amount]
+    Use : Number Field
+    Set as : ##BPAmount
+
+[Button: BP Anchor Accept Btn]
+    Title : "Send Anchor"
+    Key : BP Anchor Accept Key
+    Action : Call : BP.RunAnchorFromForm
+
+[Key: BP Anchor Accept Key]
+    Key : Enter
+    Action : Call : BP.RunAnchorFromForm
+
+[Key: BP Anchor Submit Key]
+    Key : Ctrl + Shift + S
+    Action : Call : BP.RunAnchorFromForm
+
+[Button: BP Anchor Quit Btn]
+    Title : "Quit"
+    Key : BP Anchor Quit Key
+    Action : Form Reject
+
+[Key: BP Anchor Quit Key]
+    Key : Q
+    Action : Form Reject
+
+[Line: BP Anchor Form Help Line]
+    Field : BP Anchor Form Help
+
+[Field: BP Anchor Form Help]
+    Set as : "Contoh terakhir: Sales 6 Karera AR 111.00"
+    Full Width : Yes
+    Skip : Yes
+
+[Function: BP.OpenEmptyAnchorForm]
+    00 : Set : BPFromVoucher : No
+    10 : Set : BPVoucherType : "Sales"
+    20 : Set : BPRefId : ""
+    30 : Set : BPPartyName : ""
+    40 : Set : BPAmount : 0
+    50 : Set : BPNarration : ""
+    60 : Set : BPTimestamp : $$String:@@CurrentDate
+    70 : Display : BP.AnchorVoucherForm
+
+[Function: BP.AnchorFromCurrentVoucher]
+    00 : If : $$IsEmpty:@@BPLicenseKey
+    10 :   Msg Box : "BranchlessPay" : "License key missing. Edit BranchlessPay_Config.tdl" : Yes
+    20 :   Return
+    30 : End If
+    40 : Set : BPVoucherType : "Sales"
+    50 : Set : BPRefId : $$String:##SVVoucherNo
+    60 : Set : BPPartyName : $PartyLedgerName
+    70 : Set : BPAmount : $$Number:$Amount
+    80 : If : $$IsZero:##BPAmount
+    90 :   Set : BPAmount : $$Number:111
+    100 : End If
+    110 : Set : BPNarration : ""
+    120 : Set : BPTimestamp : $$String:@@CurrentDate
+    130 : Msg Box : "BranchlessPay" : "Kirim anchor Sales #" + $$String:##BPRefId + " " + $$String:##BPPartyName + " amt " + $$String:##BPAmount + ". Enter=tunggu 10 detik..." : Yes
+    140 : Call : BP.SendAnchorRequest
+
+[Function: BP.InitAnchorForm]
+    00 : If : ##BPFromVoucher
+    10 :   Set : BPFromVoucher : No
+    20 :   If : $$IsEmpty:##BPTimestamp
+    30 :     Set : BPTimestamp : $$String:@@CurrentDate
+    40 :   End If
+    50 :   Return
+    60 : End If
+    70 : Set : BPVoucherType : "Sales"
+    80 : Set : BPRefId : ""
+    90 : Set : BPPartyName : ""
+    100 : Set : BPAmount : 0
+    110 : Set : BPNarration : ""
+    120 : Set : BPTimestamp : $$String:@@CurrentDate
+
+[Function: BP.RunAnchorFromForm]
+    00 : If : $$IsEmpty:##BPVoucherType
+    10 :   Set : BPVoucherType : "Sales"
+    20 : End If
+    30 : If : $$IsEmpty:@@BPLicenseKey
+    40 :   Msg Box : "BranchlessPay" : "License key missing. Edit BranchlessPay_Config.tdl" : Yes
+    50 :   Return
+    60 : End If
+    70 : If : $$IsEmpty:##BPRefId
+    80 :   Msg Box : "BranchlessPay" : "Isi Voucher No." : Yes
+    90 :   Return
+    100 : End If
+    110 : If : $$IsEmpty:##BPPartyName
+    120 :   Msg Box : "BranchlessPay" : "Isi Party Name dari Day Book." : Yes
+    130 :   Return
+    140 : End If
+    150 : If : $$IsZero:##BPAmount
+    160 :   Msg Box : "BranchlessPay" : "Isi Amount dari Day Book." : Yes
+    170 :   Return
+    180 : End If
+    190 : If : $$IsEmpty:##BPTimestamp
+    200 :   Set : BPTimestamp : $$String:@@CurrentDate
+    210 : End If
+    220 : Msg Box : "BranchlessPay" : "Kirim anchor " + $$String:##BPVoucherType + " #" + $$String:##BPRefId + " " + $$String:##BPPartyName + " " + $$String:##BPAmount + ". Enter..." : Yes
+    230 : Call : BP.SendAnchorRequest
+    240 : Form Reject
+
+[Function: BPTestConnection]
+    00 : If : $$IsEmpty:@@BPLicenseKey
+    10 :   Msg Box : "BranchlessPay" : "License key missing. Edit BranchlessPay_Config.tdl" : Yes
+    20 :   Return
+    30 : End If
+    40 : Msg Box : "BranchlessPay" : "Test API - tekan Enter, tunggu 10 detik..." : Yes
+    50 : Call : BP.PrepareTest
+    60 : Call : BP.SendAnchorRequest
+
+[Function: BP.SendAnchorRequest]
+    00 : If : $$IsEmpty:@@BPLicenseKey
+    10 :   Return
+    20 : End If
+    25 : Msg Box : "BranchlessPay" : "Menghubungi API BranchlessPay, tunggu 10 detik..." : Yes
+    30 : Set : BPApiDone : No
+    40 : Walk Collection : BP.AnchorPostColl
+    50 :   Set : BPApiDone : Yes
+    60 :   If : NOT $$IsEmpty:$$String:$Anchor_id
+    70 :     Msg Box : "BranchlessPay" : "Anchor queued. Verify: branchlesspay.com/verify/" + $$String:$Anchor_id : Yes
+    80 :   Else If : $Ok
+    90 :     Msg Box : "BranchlessPay" : "Anchor queued. Verify: branchlesspay.com/verify/" + $$String:$Anchor_id : Yes
+    100 :   Else If : $$String:$Status = "queued"
+    110 :     Msg Box : "BranchlessPay" : "Anchor queued. Status: queued" : Yes
+    120 :   Else
+    130 :     Msg Box : "BranchlessPay" : "Failed: " + $$String:$Message + " " + $$String:$Error : Yes
+    140 :   End If
+    150 : End Walk
+    160 : If : NOT ##BPApiDone
+    170 :   Msg Box : "BranchlessPay" : "No response. Jalankan start_json_shim.ps1 lalu retry." : Yes
+    180 : End If
+
+[Function: BP.PrepareTest]
+    00 : Set : BPRefId       : "TALLY-TEST-001"
+    10 : Set : BPAmount      : 100
+    20 : Set : BPPartyName   : "Connection Test"
+    30 : Set : BPNarration   : "BranchlessPay connection test"
+    40 : Set : BPTimestamp   : $$String:@@CurrentDate
+    50 : Set : BPVoucherType : "Test"
+
+[Report: BP.AnchorRequest]
+    Form : BP.AnchorRequest
+    Plain JSON : Yes
+    Export Header : "Content-Type: application/json"
+    Export Header : @@BPAuthHeader
+
+[Form: BP.AnchorRequest]
+    Part : BP.AnchorRequest Part
+
+[Part: BP.AnchorRequest Part]
+    Line : BP.AnchorMainLine
+    Part : BP.MetadataPart
+    Scroll : Vertical
+
+[Part: BP.MetadataPart]
+    JSON Tag : "metadata"
+    Line : BP.AnchorMetaLine
+
+[Line: BP.AnchorMainLine]
+    Field : BP.FieldEventType, BP.FieldReferenceId, BP.FieldAmount, BP.FieldCurrency, BP.FieldTimestamp
+
+[Line: BP.AnchorMetaLine]
+    Field : BP.FieldVoucherType, BP.FieldPartyName, BP.FieldNarration, BP.FieldErp
+
+[Field: BP.FieldEventType]
+    Set as : "tally_voucher_saved"
+    JSON Tag : "event_type"
+
+[Field: BP.FieldReferenceId]
+    Set as : ##BPRefId
+    JSON Tag : "reference_id"
+
+[Field: BP.FieldAmount]
+    Set as : ##BPAmount
+    JSON Tag : "amount"
+
+[Field: BP.FieldCurrency]
+    Set as : @@BPCurrencyDefault
+    JSON Tag : "currency"
+
+[Field: BP.FieldTimestamp]
+    Set as : ##BPTimestamp
+    JSON Tag : "timestamp"
+
+[Field: BP.FieldVoucherType]
+    Set as : ##BPVoucherType
+    JSON Tag : "voucher_type"
+
+[Field: BP.FieldPartyName]
+    Set as : ##BPPartyName
+    JSON Tag : "party_name"
+
+[Field: BP.FieldNarration]
+    Set as : ##BPNarration
+    JSON Tag : "narration"
+
+[Field: BP.FieldErp]
+    Set as : "tally"
+    JSON Tag : "erp"

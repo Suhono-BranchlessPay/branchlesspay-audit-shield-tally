@@ -1,71 +1,105 @@
 # Tally Prime Setup Guide — BranchlessPay Audit Shield
 
+Full step-by-step: [PROJECT_GUIDE.md](PROJECT_GUIDE.md)
+
+**TDL version:** v1.3.5 · Deploy path: `C:\TallyTDL\BranchlessPay\`
+
+---
+
 ## 1. Prerequisites
 
 | Item | Notes |
 |------|-------|
-| Tally Prime | 3.x or 4.x, Release 6.4.1+ for HTTP JSON POST |
-| License key | From branchlesspay.com (Bearer token) |
-| TDL access | Company admin / Tally with TDL enabled |
+| Tally Prime | 3.x / 4.x standard — **not** Edit Log |
+| License key | Bearer token from branchlesspay.com |
+| Windows | PowerShell for scripts |
 
-## 2. Download files
+---
 
-From this repository:
+## 2. Files (do not load legacy `BranchlessPay.tdl`)
 
-- `BranchlessPay.tdl` — main extension
-- `BranchlessPay_Config.tdl` — your license key (local only)
+| File | Role |
+|------|------|
+| `BranchlessPay_Menu.tdl` | Menu, marker, API hooks |
+| `BranchlessPay_Config.tdl` | License key + `BPApiUrl` (local only) |
+
+---
 
 ## 3. Configure license key
 
-1. Copy `BranchlessPay_Config.tdl` to a local folder (e.g. `C:\TallyTDL\`)
-2. Edit the file:
+Edit **`C:\TallyTDL\BranchlessPay\BranchlessPay_Config.tdl`**:
 
-```
+```tdl
 [System: Formula]
     BPLicenseKey : "bp_test_verry_YOUR_TOKEN_HERE"
+    BPCurrencyDefault : "INR"
+    BPApiUrl : "http://127.0.0.1:8787/anchor"
 ```
 
-3. **Never** commit or share this file with a real token.
+Never commit real tokens. Use `config/license.sample.ini` as template.
 
-## 4. Load TDL in Tally Prime
+---
 
-1. Open Tally Prime
-2. Press **F12** → **Configure**
-3. Go to **TDL & Add-On** (or **TDL Configuration**)
-4. Set **Load TDL files on startup** = **Yes**
-5. Add files in order:
-   - `BranchlessPay.tdl`
-   - `BranchlessPay_Config.tdl` (must load after main file)
-6. Save and **restart Tally**
+## 4. Install (automated)
 
-## 5. Verify installation
+**Quit Tally completely**, then:
 
-1. Gateway of Tally → menu item **BranchlessPay Audit**
-2. Click **Test Connection**
-3. Expected: success message; verify at https://branchlesspay.com/verify
+```powershell
+powershell -ExecutionPolicy Bypass -File "path\to\scripts\install_tdl_windows.ps1"
+```
 
-## 6. Test a voucher
+This copies TDL to `C:\TallyTDL\BranchlessPay\` and registers paths in `tally.ini`.
 
-1. Create a **Sales Voucher**
-2. Fill party, amount, save (Accept)
-3. BranchlessPay should POST automatically
-4. Note voucher number for verification
+---
+
+## 5. Verify
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\verify_tally_setup.ps1
+```
+
+In Tally: **F1 → TDLs → F4** → 2 files **Loaded**. Gateway shows BranchlessPay menus.
+
+---
+
+## 6. Anchor a voucher (M1 — stable)
+
+After voucher exists in Day Book:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\anchor_manual.ps1 `
+  -ReferenceId "6" `
+  -Amount 111 `
+  -PartyName "Karera AR" `
+  -VoucherType "Sales" `
+  -Date "2026-04-01"
+```
+
+Open printed verify URL.
+
+Optional TDL test: start `scripts\start_json_shim.ps1`, then Gateway → **E** (Test Connection).
+
+---
 
 ## 7. Troubleshooting
 
 | Problem | Fix |
 |---------|-----|
-| "license key not configured" | Edit `BranchlessPay_Config.tdl`, restart Tally |
-| HTTP POST fails | Check internet; test with `scripts/test_anchor.sh` |
-| TDL not loading | F12 → confirm file paths; check TDL error log |
-| 401 Invalid API key | Request new token from BranchlessPay |
+| TDL error on startup | F1 → Help → TDL; fix syntax; redeploy |
+| 401 Invalid API key | New token from BranchlessPay |
+| TDL hang on anchor | Use `anchor_manual.ps1` (Path A) |
+| Ctrl+A no anchor popup | Ctrl+A = **Save voucher**; use sidecar or Gateway **U** |
+| Shortcut Tik only | See [M1_BLOCKERS_EN.md](M1_BLOCKERS_EN.md) |
 
-## 8. Optional: curl test (no Tally)
+---
+
+## 8. curl test (no Tally)
 
 ```bash
-cd scripts
 export BP_LICENSE_KEY="your_token"
-bash test_anchor.sh
+bash scripts/test_anchor.sh
 ```
+
+Expected: HTTP **202**, `"ok": true`
 
 Contact: suhono@branchlesspay.com

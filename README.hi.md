@@ -1,99 +1,66 @@
 # BranchlessPay Audit Shield — Tally Prime (हिंदी)
 
-Tally Prime वाउचर के लिए अपरिवर्तनीय ऑडिट ट्रेल — सेव पर SHA-256 हैश BranchlessPay नेटवर्क पर एंकर।
+Tally Prime वाउचर के लिए अपरिवर्तनीय ऑडिट ट्रेल — BranchlessPay + Monad पर सत्यापन।
 
 | विवरण | मान |
 |--------|-----|
 | प्रकाशक | Branchlesspay, Inc. |
-| लक्ष्य | Tally Prime 3.x / 4.x |
-| एकीकरण | TDL + HTTP POST |
+| लक्ष्य | Tally Prime 3.x / 4.x (standard, Edit Log नहीं) |
+| TDL संस्करण | **v1.3.5** |
+| स्थिर एंकर (M1/M2) | Windows sidecar `scripts/anchor_manual.ps1` |
 | API | `POST https://branchlesspay.com/api/v1/anchor` |
-| स्थिति | **विकास** (skeleton v0.1.0) |
-| English guide | [README.md](README.md) |
+| English guide | [README.md](README.md) · [PROJECT_GUIDE.md](docs/PROJECT_GUIDE.md) |
 
 ---
 
 ## यह क्या करता है
 
-जब उपयोगकर्ता Tally में वाउचर **सेव/Accept** करता है:
+1. Tally में वाउचर Day Book में सेव होता है।
+2. Sidecar script metadata BranchlessPay API पर भेजता है।
+3. हैश Monad पर एंकर होता है।
+4. `https://branchlesspay.com/verify/[anchor_id]` पर सत्यापित करें।
 
-1. वाउचर नंबर, राशि, पार्टी, नैरेशन पढ़ता है
-2. JSON payload बनाता है (`event_type: tally_voucher_saved`)
-3. BranchlessPay API पर POST करता है
-4. सफलता/विफलता संदेश दिखाता है
-
-### वाउचर प्रकार
-
-| Tally वाउचर | हुक |
-|-------------|-----|
-| Sales (बिक्री) | फॉर्म Accept पर |
-| Purchase (खरीद) | फॉर्म Accept पर |
-| Payment (भुगतान) | फॉर्म Accept पर |
-| Receipt (प्राप्ति) | फॉर्म Accept पर |
-| Journal (जर्नल) | फॉर्म Accept पर |
+TDL Gateway मेनू, Test Connection, और voucher marker (BP v1.3.5) देता है। In-voucher HTTP TDL **प्रयोगात्मक** है — [M1_BLOCKERS_EN.md](docs/M1_BLOCKERS_EN.md) देखें।
 
 ---
 
-## आवश्यकताएँ
+## त्वरित प्रारंभ (Windows)
 
-- Tally Prime 3.x या 4.x
-- इंटरनेट कनेक्शन
-- BranchlessPay लाइसेंस कुंजी ([branchlesspay.com](https://branchlesspay.com))
-- TDL सक्षम: **F12 → Configuration → TDL & Add-On**
+```powershell
+# 1. C:\TallyTDL\BranchlessPay\BranchlessPay_Config.tdl — BPLicenseKey सेट करें
 
----
+# 2. Tally बंद करें, फिर deploy
+powershell -ExecutionPolicy Bypass -File scripts\install_tdl_windows.ps1
 
-## त्वरित स्थापना
+# 3. जाँच
+powershell -ExecutionPolicy Bypass -File scripts\verify_tally_setup.ps1
 
-1. `BranchlessPay.tdl` डाउनलोड करें
-2. `BranchlessPay_Config.tdl` कॉपी करें और `BPLicenseKey` में अपना टोकन डालें
-3. Tally: **F12 → TDL Configuration** — पहले `BranchlessPay.tdl`, फिर Config फ़ाइल
-4. Tally रीस्टार्ट करें
-5. Gateway of Tally → **BranchlessPay Audit** → **Test Connection**
+# 4. Day Book के बाद — एंकर (स्थिर)
+powershell -ExecutionPolicy Bypass -File scripts\anchor_manual.ps1 `
+  -ReferenceId "6" -Amount 111 -PartyName "Karera AR" `
+  -VoucherType Sales -Date "2026-04-01"
+```
 
 विस्तृत: [docs/SETUP.hi.md](docs/SETUP.hi.md)
 
 ---
 
-## API payload (उदाहरण)
+## Gateway शॉर्टकट (v1.3.5)
 
-```json
-{
-  "event_type": "tally_voucher_saved",
-  "reference_id": "SV-001",
-  "amount": 150000,
-  "currency": "INR",
-  "timestamp": "2026-06-09",
-  "metadata": {
-    "voucher_type": "Sales",
-    "party_name": "Acme Traders",
-    "narration": "माल की बिक्री",
-    "erp": "tally"
-  }
-}
-```
+| कुंजी | कार्य |
+|-------|--------|
+| **W** | BranchlessPay Audit मेनू |
+| **E** | Test Connection |
+| **U** | Manual anchor फॉर्म |
+| **J** | Sales anchor फॉर्म |
 
-Authorization: `Bearer आपकी_लाइसेंस_कुंजी`
+**Ctrl+A** = वाउचर सेव (एंकर नहीं)।
 
 ---
 
-## Tally के बिना परीक्षण
+## वाउचर प्रकार (M2)
 
-```bash
-export BP_LICENSE_KEY="bp_test_verry_..."
-bash scripts/test_anchor.sh
-```
-
-अपेक्षित: HTTP **202**, `"status": "queued"`
-
----
-
-## स्क्रीनशॉट (माइलस्टोन)
-
-1. एंकर से पहले वाउचर
-2. एंकर के बाद सफलता संदेश
-3. branchlesspay.com/verify पुष्टि
-4. TX hash / queued स्थिति
+Sales, Purchase, Payment, Receipt, Journal — सभी sidecar से एंकर। Batch: `scripts\anchor_batch.ps1`
 
 ---
 

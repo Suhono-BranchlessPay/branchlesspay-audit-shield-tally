@@ -47,7 +47,12 @@ cat /tmp/bp_tally_test.json
 echo ""
 
 if [ "${HTTP_CODE}" = "202" ] || [ "${HTTP_CODE}" = "200" ]; then
-  echo "OK — anchor queued. Verify: https://branchlesspay.com/verify"
+  ANCHOR_ID=$(python -c "import json; print(json.load(open('/tmp/bp_tally_test.json')).get('anchor_id',''))" 2>/dev/null || echo "")
+  if [ -n "${ANCHOR_ID}" ]; then
+    echo "OK — anchor queued. Verify: https://branchlesspay.com/verify/${ANCHOR_ID}"
+  else
+    echo "OK — anchor queued. Verify: https://branchlesspay.com/verify/[anchor_id]"
+  fi
   exit 0
 fi
 

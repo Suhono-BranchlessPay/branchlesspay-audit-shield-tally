@@ -1,0 +1,82 @@
+﻿[
+    {
+        "reference_id":  "1",
+        "voucher_type":  "Sales",
+        "party_name":  "Cash",
+        "amount":  1234.00,
+        "date":  "2026-04-01",
+        "note":  "Synced from Tally Day Book"
+    },
+    {
+        "reference_id":  "2",
+        "voucher_type":  "Sales",
+        "party_name":  "ABC Trading",
+        "amount":  121.00,
+        "date":  "2026-04-01",
+        "note":  "Synced from Tally Day Book"
+    },
+    {
+        "reference_id":  "3",
+        "voucher_type":  "Sales",
+        "party_name":  "ABC Trading",
+        "amount":  6.00,
+        "date":  "2026-04-01",
+        "note":  "Synced from Tally Day Book"
+    },
+    {
+        "reference_id":  "4",
+        "voucher_type":  "Sales",
+        "party_name":  "Toyota Motor Mfg",
+        "amount":  21.00,
+        "date":  "2026-04-01",
+        "note":  "Synced from Tally Day Book"
+    },
+    {
+        "reference_id":  "5",
+        "voucher_type":  "Sales",
+        "party_name":  "Jamal PVT",
+        "amount":  212.00,
+        "date":  "2026-04-01",
+        "note":  "Synced from Tally Day Book"
+    },
+    {
+        "reference_id":  "6",
+        "voucher_type":  "Sales",
+        "party_name":  "Karera AR",
+        "amount":  111.00,
+        "date":  "2026-04-01",
+        "note":  "Synced from Tally Day Book"
+    },
+    {
+        "reference_id":  "1",
+        "voucher_type":  "Payment",
+        "party_name":  "ABC Trading",
+        "amount":  200.00,
+        "date":  "2026-04-01",
+        "note":  "Synced from Tally Day Book"
+    },
+    {
+        "reference_id":  "1",
+        "voucher_type":  "Receipt",
+        "party_name":  "Karera AR",
+        "amount":  150.00,
+        "date":  "2026-04-01",
+        "note":  "Synced from Tally Day Book"
+    },
+    {
+        "reference_id":  "1",
+        "voucher_type":  "Purchase",
+        "party_name":  "ABC Trading",
+        "amount":  500.00,
+        "date":  "2026-04-01",
+        "note":  "Synced from Tally Day Book"
+    },
+    {
+        "reference_id":  "1",
+        "voucher_type":  "Journal",
+        "party_name":  "Office Expenses",
+        "amount":  50.00,
+        "date":  "2026-04-01",
+        "note":  "Synced from Tally Day Book"
+    }
+]

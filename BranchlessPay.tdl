@@ -1,46 +1,16 @@
-;; BranchlessPay Audit Shield — Tally Prime TDL (skeleton v0.1.0)
-;; Publisher: Branchlesspay, Inc. · Developer: Verry
-;; Target: Tally Prime 3.x / 4.x
-;;
-;; Install: F12 → Add-On / TDL Configuration → load this file
-;; Docs: README.md · https://github.com/Suhono-BranchlessPay/branchlesspay-audit-shield-tally
+;; BranchlessPay Audit Shield — voucher hooks + HTTP anchor API
+;; Load AFTER BranchlessPay_Menu.tdl, BEFORE BranchlessPay_Config.tdl
 
-[#Menu: Gateway of Tally]
-    Add : Key Item : BranchlessPay Audit : B : Display : BP Audit Menu
-
-[Report: BP Audit Menu]
-    Form : BP Audit Menu
-
-[Form: BP Audit Menu]
-    Part : BP Audit Menu Part
-    Button : BP Test Connection, BP Anchor Last Voucher
-
-[Part: BP Audit Menu Part]
-    Line : BP Audit Menu Line
-    Scroll : Vertical
-
-[Line: BP Audit Menu Line]
-    Field : BP Menu Title, BP Menu Status
-
-[Field: BP Menu Title]
-    Set as : "BranchlessPay Audit Shield"
-    Full Width : Yes
-    Style : Large Bold
-
-[Field: BP Menu Status]
-    Set as : $$String:@@BPStatusMessage
-    Full Width : Yes
-
-;; --- Configuration (set license key before first use) ---
+[System: Variable]
+    BPJsonPayload : ""
 
 [System: Formula]
-    BPApiUrl          : "https://branchlesspay.com/api/v1/anchor"
-    BPLicenseKey      : ""    ;; TODO: set via BP Config or first-run dialog
-    BPStatusMessage   : "Configure BPLicenseKey in BranchlessPay_Config.tdl"
     BPEventType       : "tally_voucher_saved"
     BPCurrencyDefault : "INR"
+    BPStatusMessage   : "Voucher hooks active — save Sales/Purchase/Payment/Receipt/Journal to anchor"
+    BPAuthHeader      : "Authorization: Bearer " + @@BPLicenseKey
 
-;; --- Voucher hooks (skeleton — wire On Accept per form) ---
+;; --- Voucher hooks (auto-anchor on Accept) ---
 
 [#Form: Sales Color]
     On : Form Accept : Yes : Call : BP.OnVoucherSaved : "Sales"
@@ -57,26 +27,24 @@
 [#Form: Journal Color]
     On : Form Accept : Yes : Call : BP.OnVoucherSaved : "Journal"
 
-;; --- Core anchor function ---
-
 [Function: BP.OnVoucherSaved]
     Parameter : pVoucherType : String
     Variable  : vReferenceId : String
     Variable  : vAmount      : Amount
     Variable  : vPartyName   : String
     Variable  : vNarration   : String
-    Variable  : vTimestamp    : String
+    Variable  : vTimestamp   : String
 
     00 : If : $$IsEmpty:@@BPLicenseKey
-    10 :   Message : "BranchlessPay: license key not configured. See README.md"
+    10 :   Msg Box : "BranchlessPay" : "License key missing. Check BranchlessPay_Config.tdl" : Yes
     20 :   Return
     30 : End If
 
-    40 : Set : vReferenceId : $VoucherNumber
+    40 : Set : vReferenceId : $$String:$VoucherNumber
     50 : Set : vAmount      : $Amount
     60 : Set : vPartyName   : $PartyLedgerName
-    70 : Set : vNarration    : $Narration
-    80 : Set : vTimestamp    : $$String:$Date
+    70 : Set : vNarration   : $Narration
+    80 : Set : vTimestamp   : $$String:$Date
 
     90 : Call : BP.PostAnchorRequest : ##pVoucherType : ##vReferenceId : ##vAmount : ##vPartyName : ##vNarration : ##vTimestamp
 
@@ -87,15 +55,23 @@
     Parameter : pPartyName    : String
     Parameter : pNarration    : String
     Parameter : pTimestamp    : String
+    Variable  : vOut          : String
 
-    ;; HTTP Post sends BP.AnchorRequest report as JSON body.
-    ;; Response available in Parameter Collection (see Tally HTTP Post docs).
-    00 : Action : HTTP Post : @@BPApiUrl : UTF8 : BP.AnchorRequest : BP.AnchorFailure : BP.AnchorSuccess
-
-;; --- Request / response reports ---
+    00 : Set : vOut : "{""event_type"":""tally_voucher_saved"",""reference_id"":"""
+    10 : Set : vOut : ##vOut + ##pReferenceId + """,""amount"":"
+    20 : Set : vOut : ##vOut + $$String:##pAmount + ",""currency"":""" + @@BPCurrencyDefault + """"
+    30 : Set : vOut : ##vOut + ",""timestamp"":""" + ##pTimestamp + """"
+    40 : Set : vOut : ##vOut + ",""metadata"":{""voucher_type"":""" + ##pVoucherType + """"
+    50 : Set : vOut : ##vOut + ",""party_name"":""" + ##pPartyName + """"
+    60 : Set : vOut : ##vOut + ",""narration"":""" + ##pNarration + """"
+    70 : Set : vOut : ##vOut + ",""erp"":""tally""}}"
+    80 : Set : BPJsonPayload : ##vOut
+    90 : Action : HTTP Post : @@BPApiUrl : UTF8 : BP.AnchorRequest : BP.AnchorFailure : BP.AnchorSuccess
 
 [Report: BP.AnchorRequest]
     Form : BP.AnchorRequest
+    Export Header : "Content-Type: application/json"
+    Export Header : @@BPAuthHeader
 
 [Form: BP.AnchorRequest]
     Part : BP.AnchorRequest Part
@@ -107,17 +83,15 @@
     Field : BP.JsonPayload
 
 [Field: BP.JsonPayload]
-    Set as : $$String:@@BPBuildJsonPayload
+    Set as : ##BPJsonPayload
     Invisible : Yes
-
-[System: Formula]
-    BPBuildJsonPayload : "{ \"event_type\": \"" + @@BPEventType + "\", \"reference_id\": \"" + ##pReferenceId + "\", \"amount\": " + $$String:##pAmount + ", \"currency\": \"" + @@BPCurrencyDefault + "\", \"timestamp\": \"" + ##pTimestamp + "\", \"metadata\": { \"voucher_type\": \"" + ##pVoucherType + "\", \"party_name\": \"" + ##pPartyName + "\", \"narration\": \"" + ##pNarration + "\", \"erp\": \"tally\" } }"
 
 [Report: BP.AnchorSuccess]
     Form : BP.AnchorSuccess
 
 [Form: BP.AnchorSuccess]
     Part : BP.AnchorSuccess Part
+    On : Form Load : Yes : Call : BP.OnAnchorSuccess
 
 [Part: BP.AnchorSuccess Part]
     Line : BP.AnchorSuccess Line
@@ -134,6 +108,7 @@
 
 [Form: BP.AnchorFailure]
     Part : BP.AnchorFailure Part
+    On : Form Load : Yes : Call : BP.OnAnchorFailure
 
 [Part: BP.AnchorFailure Part]
     Line : BP.AnchorFailure Line
@@ -145,30 +120,29 @@
     Set as : "BranchlessPay: anchor failed. Check license key and internet connection."
     Full Width : Yes
 
-;; --- Manual test from Gateway menu ---
+[Function: BP.OnAnchorSuccess]
+    00 : Msg Box : "BranchlessPay" : "Voucher anchored (queued). Verify at branchlesspay.com/verify" : Yes
 
-[Button: BP Test Connection]
-    Title : "Test Connection"
-    Key   : T
-    Action : Call : BP.TestConnection
+[Function: BP.OnAnchorFailure]
+    00 : Msg Box : "BranchlessPay" : "Anchor failed. Check license key and internet." : Yes
 
 [Function: BP.TestConnection]
-    00 : Set : pReferenceId : "TALLY-TEST-001"
-    10 : Set : pAmount      : 0
-    20 : Set : pPartyName   : "Connection Test"
-    30 : Set : pNarration   : "BranchlessPay connection test"
-    40 : Set : pTimestamp   : $$String:@@CurrentDate
-    50 : Set : pVoucherType : "Test"
-    60 : Call : BP.PostAnchorRequest : ##pVoucherType : ##pReferenceId : ##pAmount : ##pPartyName : ##pNarration : ##pTimestamp
+    Variable  : vReferenceId : String
+    Variable  : vAmount      : Amount
+    Variable  : vPartyName   : String
+    Variable  : vNarration   : String
+    Variable  : vTimestamp   : String
+    Variable  : vVoucherType : String
 
-[Button: BP Anchor Last Voucher]
-    Title : "Anchor Last Saved Voucher"
-    Key   : L
-    Action : Call : BP.AnchorLastVoucher
+    00 : If : $$IsEmpty:@@BPLicenseKey
+    10 :   Msg Box : "BranchlessPay" : "License key missing. Edit BranchlessPay_Config.tdl" : Yes
+    20 :   Return
+    30 : End If
 
-[Function: BP.AnchorLastVoucher]
-    00 : Message : "Open and save a voucher first, or use voucher-type forms (auto-hook on Accept)."
-
-;; --- Export Authorization header (Tally 6.4.1+ Export Header on collection) ---
-;; TODO: Add [Collection: BP.AnchorPost] with Export Header for Bearer token.
-;; See: https://help.tallysolutions.com/how-to-use-collection-level-attributes-for-integration/
+    40 : Set : vReferenceId : "TALLY-TEST-001"
+    50 : Set : vAmount      : 100
+    60 : Set : vPartyName   : "Connection Test"
+    70 : Set : vNarration   : "BranchlessPay connection test"
+    80 : Set : vTimestamp   : $$String:@@CurrentDate
+    90 : Set : vVoucherType : "Test"
+    100 : Call : BP.PostAnchorRequest : ##vVoucherType : ##vReferenceId : ##vAmount : ##vPartyName : ##vNarration : ##vTimestamp

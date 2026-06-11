@@ -1,57 +1,98 @@
-# Tally Prime स्थापना मार्गदर्शिका — BranchlessPay Audit Shield (हिंदी)
+# Tally Prime स्थापना — BranchlessPay Audit Shield (हिंदी)
+
+पूर्ण मार्गदर्शिका: [PROJECT_GUIDE.md](PROJECT_GUIDE.md) (English/Indonesian)
+
+**TDL:** v1.3.5 · पथ: `C:\TallyTDL\BranchlessPay\`
+
+---
 
 ## 1. आवश्यकताएँ
 
 | वस्तु | नोट |
 |-------|-----|
-| Tally Prime | 3.x या 4.x |
-| लाइसेंस कुंजी | branchlesspay.com से Bearer टोकन |
-| TDL | F12 में TDL सक्षम होना चाहिए |
+| Tally Prime | 3.x / 4.x standard — **Edit Log नहीं** |
+| Windows | PowerShell scripts के लिए |
+| लाइसेंस कुंजी | branchlesspay.com Bearer टोकन |
+| TDL | F1 → TDLs → 2 फ़ाइल Loaded |
 
-## 2. फ़ाइलें डाउनलोड करें
+---
 
-- `BranchlessPay.tdl` — मुख्य एक्सटेंशन
-- `BranchlessPay_Config.tdl` — आपकी लाइसेंस कुंजी (केवल स्थानीय)
+## 2. फ़ाइलें (पुराना `BranchlessPay.tdl` लोड न करें)
 
-## 3. लाइसेंस कुंजी सेट करें
+| फ़ाइल | भूमिका |
+|-------|--------|
+| `BranchlessPay_Menu.tdl` | मेनू, marker, hooks |
+| `BranchlessPay_Config.tdl` | License key (केवल स्थानीय) |
 
-1. `BranchlessPay_Config.tdl` को स्थानीय फ़ोल्डर में कॉपी करें
-2. संपादित करें:
+---
 
+## 3. लाइसेंस कुंजी
+
+`C:\TallyTDL\BranchlessPay\BranchlessPay_Config.tdl` संपादित करें:
+
+```tdl
+[System: Formula]
+    BPLicenseKey : "bp_test_verry_YOUR_TOKEN_HERE"
+    BPCurrencyDefault : "INR"
+    BPApiUrl : "http://127.0.0.1:8787/anchor"
 ```
-BPLicenseKey : "आपका_टोकन_यहाँ"
+
+वास्तविक टोकन Git में न डालें।
+
+---
+
+## 4. स्थापना (स्वचालित)
+
+Tally **पूरी तरह बंद** करें:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install_tdl_windows.ps1
+powershell -ExecutionPolicy Bypass -File scripts\verify_tally_setup.ps1
 ```
 
-3. वास्तविक टोकन कभी Git में न डालें।
+---
 
-## 4. Tally में TDL लोड करें
+## 5. Tally में जाँच
 
-1. Tally Prime खोलें
-2. **F12** → **Configure**
-3. **TDL & Add-On** → **Load TDL on startup** = **Yes**
-4. क्रम में जोड़ें:
-   - `BranchlessPay.tdl`
-   - `BranchlessPay_Config.tdl`
-5. सेव करें और Tally **रीस्टार्ट** करें
+1. **F1 → TDLs & Add-Ons → F4** → **2 files Loaded**
+2. Gateway → BranchlessPay Audit, BP Test Connection
+3. वाउचर पर **BP v1.3.5** marker
 
-## 5. जाँच
+---
 
-1. Gateway of Tally → **BranchlessPay Audit**
-2. **Test Connection** क्लिक करें
-3. सफलता पर https://branchlesspay.com/verify पर जाँचें
+## 6. वाउचर एंकर (स्थिर — M1/M2)
 
-## 6. वाउचर परीक्षण
+Day Book में वाउचर सेव के बाद:
 
-1. **Sales Voucher** बनाएं
-2. पार्टी, राशि भरें, Accept (सेव) करें
-3. BranchlessPay स्वचालित POST करेगा
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\anchor_manual.ps1 `
+  -ReferenceId "6" -Amount 111 -PartyName "Karera AR" `
+  -VoucherType Sales -Date "2026-04-01"
+```
+
+सभी प्रकार batch: `scripts\anchor_batch.ps1`  
+Tally से sync: `scripts\sync_daybook_from_tally.ps1`
+
+---
 
 ## 7. समस्या निवारण
 
 | समस्या | समाधान |
 |--------|--------|
-| license key not configured | Config फ़ाइल संपादित करें |
-| HTTP विफल | इंटरनेट जाँचें; `scripts/test_anchor.sh` चलाएं |
-| 401 Invalid API key | BranchlessPay से नया टोकन लें |
+| TDL hang / popup नहीं | Sidecar `anchor_manual.ps1` उपयोग करें |
+| Ctrl+A = सेव | एंकर के लिए sidecar |
+| 401 API | नया token BranchlessPay से |
+| Menu नहीं दिखता | `install_tdl_windows.ps1` + Tally restart |
+
+---
+
+## 8. Gateway शॉर्टकट
+
+| कुंजी | कार्य |
+|-------|--------|
+| W | Audit मेनू |
+| E | Test Connection |
+| U | Anchor फॉर्म |
+| J | Sales anchor |
 
 संपर्क: suhono@branchlesspay.com

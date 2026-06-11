@@ -1,0 +1,15 @@
+﻿BranchlessPay Audit Shield - anchor batch results
+Generated: 2026-06-11 00:48:37
+
+Payment #1 | ABC Trading | INR 200.00 | status=ok
+  -> https://branchlesspay.com/verify/3f3e6afb-fe0d-4f5e-9c25-b4780d68a771
+
+Receipt #1 | Cash | INR 150.00 | status=ok
+  -> https://branchlesspay.com/verify/e5c2f50d-067c-4b04-a5dd-72f28142015a
+
+Purchase #1 | ABC Trading | INR 500.00 | status=ok
+  -> https://branchlesspay.com/verify/52309e6b-5ee4-4b45-8fcc-aa6a1f0abbbe
+
+Journal #1 | Cash | INR 50.00 | status=ok
+  -> https://branchlesspay.com/verify/9c7a0daf-16f0-4ccd-b400-e382dae6ba3e
+

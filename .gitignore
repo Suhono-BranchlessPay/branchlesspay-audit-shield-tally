@@ -2,6 +2,8 @@
 BranchlessPay_Config.local.tdl
 config/license.ini
 *.local.tdl
+new key testing.txt
+*key*.txt
 
 # OS
 .DS_Store
@@ -9,3 +11,7 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local Tally exports / large bundles
+data/tally_*_export.xml
+docs/M3_screenshots.zip
