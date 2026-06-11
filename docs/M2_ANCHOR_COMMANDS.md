@@ -1,16 +1,22 @@
-# Verify URLs from latest Tally Day Book sync + M2 anchor run
+# Verify URLs — pilot v2 batch re-anchor (2026-06-11)
 
-| Type | # | Party | Amount | Verify |
-|------|---|-------|--------|--------|
-| Sales | 1 | Cash | 1234 | https://branchlesspay.com/verify/dbc42d99-3e6c-46e6-8c9f-36951c3dd47d |
-| Sales | 2 | ABC Trading | 121 | https://branchlesspay.com/verify/36132e24-edb6-43aa-b52b-5895dd635554 |
-| Sales | 3 | ABC Trading | 6 | https://branchlesspay.com/verify/77741af2-f006-46b0-b2e8-d8a8f5031092 |
-| Sales | 4 | Toyota Motor Mfg | 21 | https://branchlesspay.com/verify/c3b48ac5-85b2-4ba4-aa74-3892aa59955c |
-| Sales | 5 | Jamal PVT | 212 | https://branchlesspay.com/verify/04448f18-d69e-4525-a44c-a93258b675e0 |
-| Sales | 6 | Karera AR | 111 | https://branchlesspay.com/verify/160646d2-a9ff-474d-9d3e-84c3bd297d04 |
-| Payment | 1 | ABC Trading | 200 | https://branchlesspay.com/verify/3f3e6afb-fe0d-4f5e-9c25-b4780d68a771 |
-| Receipt | 1 | Karera AR | 150 | https://branchlesspay.com/verify/e5c2f50d-067c-4b04-a5dd-72f28142015a |
-| Purchase | 1 | ABC Trading | 500 | https://branchlesspay.com/verify/52309e6b-5ee4-4b45-8fcc-aa6a1f0abbbe |
-| Journal | 1 | Office Expenses | 50 | https://branchlesspay.com/verify/9c7a0daf-16f0-4ccd-b400-e382dae6ba3e |
+Payload: `SAL-000006` style `reference_id`, `voucher_date` + `anchor_time`, `content_hash`, company metadata.
 
-Sync: `scripts\sync_daybook_from_tally.ps1` · Anchor: `scripts\anchor_batch.ps1`
+| Voucher No | Type | Party | Amount (INR) | Verify |
+|------------|------|-------|--------------|--------|
+| SAL-000001 | Sales | Cash | 1234 | https://branchlesspay.com/verify/a70236d6-75f7-478f-b884-5174e8011456 |
+| SAL-000002 | Sales | ABC Trading | 121 | https://branchlesspay.com/verify/1d809385-4b25-4260-85f6-40370ef88dde |
+| SAL-000003 | Sales | ABC Trading | 6 | https://branchlesspay.com/verify/c5d4ff41-ad0e-4ceb-be58-a2526a0beee1 |
+| SAL-000004 | Sales | Toyota Motor Mfg | 21 | https://branchlesspay.com/verify/4b3febe5-c462-4242-9d06-4c6836f7fec4 |
+| SAL-000005 | Sales | Jamal PVT | 212 | https://branchlesspay.com/verify/27155c98-267b-4b14-a3e0-47f88144e48a |
+| SAL-000006 | Sales | Karera AR | 111 | https://branchlesspay.com/verify/f4aab930-67e3-49ab-b58d-b5b5fccb31a6 |
+| PAY-000001 | Payment | ABC Trading | 200 | https://branchlesspay.com/verify/927c39b2-58ca-433e-89b1-5188c47a1283 |
+| REC-000001 | Receipt | Karera AR | 150 | https://branchlesspay.com/verify/58f58ff7-4d31-4efb-b859-d86671680e5d |
+| PUR-000001 | Purchase | ABC Trading | 500 | https://branchlesspay.com/verify/80b6edb6-fcd7-433b-b149-789f3ee3030c |
+| JRN-000001 | Journal | Office Expenses | 50 | https://branchlesspay.com/verify/8473f5d8-d6af-460b-8f8f-3fd0a8791bdb |
+
+**M1 primary proof (SAL-000006):** https://branchlesspay.com/verify/f4aab930-67e3-49ab-b58d-b5b5fccb31a6
+
+Sync: `scripts\sync_daybook_from_tally.ps1`  
+Re-anchor all: `scripts\anchor_batch.ps1 -IncludeSales6`  
+Results JSON: `data\anchor_results.json`

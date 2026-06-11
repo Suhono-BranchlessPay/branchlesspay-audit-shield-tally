@@ -9,6 +9,11 @@
 | [M1_BLOCKERS_EN.md](M1_BLOCKERS_EN.md) | Tech / Monad | Blocker + support asks |
 | [TESTING_CHECKLIST.md](TESTING_CHECKLIST.md) | QA | Checklist pass/fail |
 | [SETUP.md](SETUP.md) | Install | Setup detail |
+| [BP_OPTION_B_HASH.md](BP_OPTION_B_HASH.md) | BP Platform | Option B server spec (single truth) |
+| [CANONICAL_INTEGRITY.md](CANONICAL_INTEGRITY.md) | Tech / Audit | Tampered/Untampered model |
+| [BP_PILOT_PAYLOAD.md](BP_PILOT_PAYLOAD.md) | BP / India pilot | Sidecar v2 payload spec |
+| [BP_FIELD_REQUIREMENTS.md](BP_FIELD_REQUIREMENTS.md) | BP | Field gap matrix |
+| [BP_FIELD_RESPONSE_DRAFT.md](BP_FIELD_RESPONSE_DRAFT.md) | BP | Formal response draft |
 | [REVIEW_WORKFLOW.md](REVIEW_WORKFLOW.md) | PM | Do-not-publish policy |
 | [M4_TCP_GUIDE.md](M4_TCP_GUIDE.md) | M4 | Optional `.tcp` |
 | [download/index.html](download/index.html) | Web | branchlesspay.com/in draft |

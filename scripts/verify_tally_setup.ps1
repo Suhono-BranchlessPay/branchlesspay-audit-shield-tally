@@ -55,12 +55,24 @@ Write-Host "API test (BranchlessPay)..."
 if (-not $key) {
     Check "API token available" $false
 } else {
-    $body = '{"event_type":"tally_voucher_saved","reference_id":"TALLY-VERIFY-001","amount":100,"currency":"INR","timestamp":"2026-04-01","metadata":{"voucher_type":"Test","party_name":"Verify","erp":"tally"}}'
+    . (Join-Path $PSScriptRoot "bp_payload.ps1")
+    $testPayload = New-BPAnchorPayload `
+        -VoucherNumber "1" `
+        -Amount 100 `
+        -PartyName "Verify" `
+        -VoucherType "Sales" `
+        -Currency "INR" `
+        -VoucherDate "2026-04-01" `
+        -CompanyName "BranchlessPay Inc"
+    $body = ConvertTo-BPJsonObject -Dictionary $testPayload
     try {
         $r = Invoke-WebRequest -Uri "https://branchlesspay.com/api/v1/anchor" -Method POST `
             -Headers @{ Authorization = "Bearer $key"; "Content-Type" = "application/json" } `
             -Body $body -UseBasicParsing -TimeoutSec 30
         Check "API HTTP $($r.StatusCode)" ($r.StatusCode -eq 202 -or $r.StatusCode -eq 200)
+        Check "reference_id SAL-000001" ($testPayload.reference_id -eq "SAL-000001")
+        Write-Host "     reference_id: $($testPayload.reference_id)"
+        Write-Host "     content_hash: $($testPayload.content_hash)"
         Write-Host "     $($r.Content.Substring(0, [Math]::Min(120, $r.Content.Length)))..."
     } catch {
         Check "API reachable" $false

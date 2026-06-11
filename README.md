@@ -96,17 +96,23 @@ Deployed copy: `C:\TallyTDL\BranchlessPay\`
 ```json
 {
   "event_type": "tally_voucher_saved",
-  "reference_id": "6",
+  "reference_id": "SAL-000006",
+  "voucher_date": "2026-04-01",
+  "anchor_time": "2026-06-11T12:00:00.000Z",
   "amount": 111,
   "currency": "INR",
-  "timestamp": "2026-04-01",
+  "content_hash": "<sha256-hex>",
   "metadata": {
+    "erp": "tally",
     "voucher_type": "Sales",
+    "voucher_no": "SAL-000006",
     "party_name": "Karera AR",
-    "erp": "tally"
+    "company_name": "BranchlessPay Inc"
   }
 }
 ```
+
+See [docs/BP_PILOT_PAYLOAD.md](docs/BP_PILOT_PAYLOAD.md) for pilot India spec.
 
 Authorization: `Bearer YOUR_LICENSE_KEY`
 

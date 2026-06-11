@@ -1,0 +1,25 @@
+﻿{
+    "schema_version":  "1",
+    "anchor_id":  "4b3febe5-c462-4242-9d06-4c6836f7fec4",
+    "voucher_no":  "SAL-000004",
+    "canonical_json":  "{\"amount\":21.00,\"anchor_time\":\"2026-06-11T05:40:52.857Z\",\"currency\":\"INR\",\"event_type\":\"tally_voucher_saved\",\"metadata\":{\"company_name\":\"BranchlessPay Inc\",\"erp\":\"tally\",\"party_name\":\"Toyota Motor Mfg\",\"voucher_no\":\"SAL-000004\",\"voucher_type\":\"Sales\"},\"reference_id\":\"SAL-000004\",\"timestamp\":\"2026-06-11T05:40:52.857Z\",\"voucher_date\":\"2026-04-01\"}",
+    "content_hash":  "3b2a79960fceb85e998cb1b754d90eb25fff6cdf5b6973ea0d3a8d943c0f2433",
+    "server_content_hash":  "0107a3a042f213f2a42e5b09033108b7bed254c1a34e273683301f0a3808ce8b",
+    "payload":  {
+                    "event_type":  "tally_voucher_saved",
+                    "reference_id":  "SAL-000004",
+                    "voucher_date":  "2026-04-01",
+                    "anchor_time":  "2026-06-11T05:40:52.857Z",
+                    "amount":  21.00,
+                    "currency":  "INR",
+                    "metadata":  {
+                                     "erp":  "tally",
+                                     "voucher_type":  "Sales",
+                                     "voucher_no":  "SAL-000004",
+                                     "party_name":  "Toyota Motor Mfg",
+                                     "company_name":  "BranchlessPay Inc"
+                                 },
+                    "timestamp":  "2026-06-11T05:40:52.857Z"
+                },
+    "saved_at_utc":  "2026-06-11T05:51:43.090Z"
+}

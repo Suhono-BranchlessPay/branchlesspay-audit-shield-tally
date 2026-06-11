@@ -1,0 +1,25 @@
+﻿{
+    "schema_version":  "1",
+    "anchor_id":  "80b6edb6-fcd7-433b-b149-789f3ee3030c",
+    "voucher_no":  "PUR-000001",
+    "canonical_json":  "{\"amount\":500.00,\"anchor_time\":\"2026-06-11T05:41:00.758Z\",\"currency\":\"INR\",\"event_type\":\"tally_voucher_saved\",\"metadata\":{\"company_name\":\"BranchlessPay Inc\",\"erp\":\"tally\",\"party_name\":\"ABC Trading\",\"voucher_no\":\"PUR-000001\",\"voucher_type\":\"Purchase\"},\"reference_id\":\"PUR-000001\",\"timestamp\":\"2026-06-11T05:41:00.758Z\",\"voucher_date\":\"2026-04-01\"}",
+    "content_hash":  "8defd12f7c6d731b9fb258d7d32a5ab0aa4c02c063a64f17c4a0cc8e287539f6",
+    "server_content_hash":  "ba99f02af92c6120debd352aab1391c0d68c074d9cd86984fc4a6113d690e00a",
+    "payload":  {
+                    "event_type":  "tally_voucher_saved",
+                    "reference_id":  "PUR-000001",
+                    "voucher_date":  "2026-04-01",
+                    "anchor_time":  "2026-06-11T05:41:00.758Z",
+                    "amount":  500.00,
+                    "currency":  "INR",
+                    "metadata":  {
+                                     "erp":  "tally",
+                                     "voucher_type":  "Purchase",
+                                     "voucher_no":  "PUR-000001",
+                                     "party_name":  "ABC Trading",
+                                     "company_name":  "BranchlessPay Inc"
+                                 },
+                    "timestamp":  "2026-06-11T05:41:00.758Z"
+                },
+    "saved_at_utc":  "2026-06-11T05:51:46.023Z"
+}

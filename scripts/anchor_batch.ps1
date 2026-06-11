@@ -7,6 +7,7 @@
 
 param(
     [switch]$IncludeSales6,
+    [switch]$StrictHashAlignment,
     [ValidateSet("All", "Sales", "M2")]
     [string]$Only = "All",
     [string]$Manifest = (Join-Path (Split-Path -Parent $PSScriptRoot) "data\daybook_vouchers.json"),
@@ -26,6 +27,8 @@ $results = @()
 foreach ($entry in $entries) {
     $type = [string]$entry.voucher_type
     $ref = [string]$entry.reference_id
+    $voucherNo = if ($entry.voucher_no) { [string]$entry.voucher_no } else { $null }
+    $companyName = if ($entry.company_name) { [string]$entry.company_name } else { $null }
 
     if ($Only -eq "Sales" -and $type -ne "Sales") { continue }
     if ($Only -eq "M2" -and $type -eq "Sales") { continue }
@@ -36,6 +39,7 @@ foreach ($entry in $entries) {
         $results += [ordered]@{
             voucher_type = $type
             reference_id = $ref
+            voucher_no = $voucherNo
             status = "skipped"
             verify_url = $entry.verify_url
             note = $entry.note
@@ -44,14 +48,19 @@ foreach ($entry in $entries) {
     }
 
     Write-Host ""
-    Write-Host "=== $type #$ref - $($entry.party_name) $($entry.amount) ===" -ForegroundColor Cyan
+    $label = if ($voucherNo) { $voucherNo } else { "$type #$ref" }
+    Write-Host "=== $label - $($entry.party_name) $($entry.amount) ===" -ForegroundColor Cyan
     try {
-        $output = & $anchorScript `
-            -ReferenceId $ref `
-            -Amount ([decimal]$entry.amount) `
-            -PartyName $entry.party_name `
-            -VoucherType $type `
-            -Date $entry.date 2>&1 | Out-String
+        $anchorArgs = @{
+            ReferenceId = $ref
+            Amount = [decimal]$entry.amount
+            PartyName = $entry.party_name
+            VoucherType = $type
+            Date = $entry.date
+        }
+        if ($companyName) { $anchorArgs.CompanyName = $companyName }
+        if (-not $StrictHashAlignment) { $anchorArgs.AllowPlatformMismatch = $true }
+        $output = & $anchorScript @anchorArgs 2>&1 | Out-String
 
         Write-Host $output
 
@@ -64,6 +73,7 @@ foreach ($entry in $entries) {
         $results += [ordered]@{
             voucher_type = $type
             reference_id = $ref
+            voucher_no = $voucherNo
             party_name = $entry.party_name
             amount = $entry.amount
             status = if ($anchorId) { "ok" } else { "unknown" }

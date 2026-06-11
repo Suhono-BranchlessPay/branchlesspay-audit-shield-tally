@@ -1,0 +1,25 @@
+﻿{
+    "schema_version":  "1",
+    "anchor_id":  "a70236d6-75f7-478f-b884-5174e8011456",
+    "voucher_no":  "SAL-000001",
+    "canonical_json":  "{\"amount\":1234.00,\"anchor_time\":\"2026-06-11T05:40:48.078Z\",\"currency\":\"INR\",\"event_type\":\"tally_voucher_saved\",\"metadata\":{\"company_name\":\"BranchlessPay Inc\",\"erp\":\"tally\",\"party_name\":\"Cash\",\"voucher_no\":\"SAL-000001\",\"voucher_type\":\"Sales\"},\"reference_id\":\"SAL-000001\",\"timestamp\":\"2026-06-11T05:40:48.078Z\",\"voucher_date\":\"2026-04-01\"}",
+    "content_hash":  "81d0822a187ea35b3bb0242121b249bb05028587c2e7c2b0e158b35b20b5df08",
+    "server_content_hash":  "2f206053461e35a05960450eb1ad6479ed31f4dec5954aadd34f371f4208401b",
+    "payload":  {
+                    "event_type":  "tally_voucher_saved",
+                    "reference_id":  "SAL-000001",
+                    "voucher_date":  "2026-04-01",
+                    "anchor_time":  "2026-06-11T05:40:48.078Z",
+                    "amount":  1234.00,
+                    "currency":  "INR",
+                    "metadata":  {
+                                     "erp":  "tally",
+                                     "voucher_type":  "Sales",
+                                     "voucher_no":  "SAL-000001",
+                                     "party_name":  "Cash",
+                                     "company_name":  "BranchlessPay Inc"
+                                 },
+                    "timestamp":  "2026-06-11T05:40:48.078Z"
+                },
+    "saved_at_utc":  "2026-06-11T05:51:41.326Z"
+}

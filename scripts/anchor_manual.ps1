@@ -1,4 +1,4 @@
-# Manual BranchlessPay anchor helper for the M1 sidecar demo.
+# Manual BranchlessPay anchor — Option B canonical integrity (sidecar v3).
 
 param(
     [Parameter(Mandatory = $true)]
@@ -11,56 +11,90 @@ param(
     [string]$PartyName,
 
     [string]$VoucherType = "Sales",
-    [string]$Currency = "INR",
+    [string]$Currency,
     [string]$Date = (Get-Date -Format "yyyy-MM-dd"),
+    [string]$CompanyName,
+    [string]$CompanyId,
     [string]$Token,
-    [string]$ApiUrl = "https://branchlesspay.com/api/v1/anchor"
+    [string]$ApiUrl = "https://branchlesspay.com/api/v1/anchor",
+    [switch]$AllowPlatformMismatch
 )
 
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "bp_payload.ps1")
 
-if ([string]::IsNullOrWhiteSpace($Token)) {
-    $repoConfigPath = Join-Path (Split-Path -Parent $PSScriptRoot) "BranchlessPay_Config.tdl"
-    $deployedConfigPath = "C:\TallyTDL\BranchlessPay\BranchlessPay_Config.tdl"
-    $configPath = @($deployedConfigPath, $repoConfigPath) | Where-Object { Test-Path $_ } | Select-Object -First 1
-    if ($configPath) {
-        $configText = Get-Content -LiteralPath $configPath -Raw
-        if ($configText -match 'BPLicenseKey\s*:\s*"([^"]+)"') {
-            $Token = $Matches[1]
-        }
-    }
+$configPath = Resolve-BPConfigPath
+$bpConfig = Get-BPConfigFromTdl -ConfigPath $configPath
+
+if ([string]::IsNullOrWhiteSpace($Token) -and $bpConfig.token) {
+    $Token = $bpConfig.token
+}
+if ([string]::IsNullOrWhiteSpace($Currency)) {
+    $Currency = $bpConfig.currency
+}
+if ([string]::IsNullOrWhiteSpace($CompanyName) -and $bpConfig.company_name) {
+    $CompanyName = $bpConfig.company_name
+}
+if ([string]::IsNullOrWhiteSpace($CompanyId) -and $bpConfig.company_id) {
+    $CompanyId = $bpConfig.company_id
+}
+if ([string]::IsNullOrWhiteSpace($CompanyName)) {
+    $CompanyName = "BranchlessPay Inc"
 }
 
 if ([string]::IsNullOrWhiteSpace($Token) -or $Token -like "*YOUR_TOKEN_HERE*") {
     throw "Missing token. Pass -Token or set BPLicenseKey in BranchlessPay_Config.tdl."
 }
 
-$payload = [ordered]@{
-    event_type = "tally_voucher_saved"
-    reference_id = $ReferenceId
-    amount = $Amount
-    currency = $Currency
-    timestamp = $Date
-    metadata = [ordered]@{
-        voucher_type = $VoucherType
-        party_name = $PartyName
-        erp = "tally"
-    }
-}
+$payload = New-BPAnchorPayload `
+    -VoucherNumber $ReferenceId `
+    -Amount $Amount `
+    -PartyName $PartyName `
+    -VoucherType $VoucherType `
+    -Currency $Currency `
+    -VoucherDate $Date `
+    -CompanyName $CompanyName `
+    -CompanyId $CompanyId
 
-$json = $payload | ConvertTo-Json -Depth 6
+$json = ConvertTo-BPJsonObject -Dictionary $payload
 $headers = @{
     Authorization = "Bearer $Token"
     Accept = "application/json"
 }
 
-Write-Host "Posting $VoucherType #$ReferenceId for $PartyName $Currency $Amount..."
+Write-Host "Posting $VoucherType $($payload.reference_id) for $PartyName $Currency $Amount..."
+Write-Host "  company:        $CompanyName"
+Write-Host "  voucher_date:   $($payload.voucher_date)"
+Write-Host "  anchor_time:    $($payload.anchor_time)"
+Write-Host "  hash_algorithm: $($payload.hash_algorithm)"
+Write-Host "  content_hash:   $($payload.content_hash)"
+
 $response = Invoke-RestMethod -Method Post -Uri $ApiUrl -Headers $headers -ContentType "application/json" -Body $json
+$alignment = Test-BPPlatformAlignment -ClientHash $payload.content_hash -ServerHash ([string]$response.content_hash)
+
+Write-Host "  platform:       $($alignment.verdict)" -ForegroundColor $(if ($alignment.match) { "Green" } else { "Yellow" })
+if (-not $alignment.match) {
+    Write-Host "    client: $($alignment.client_hash)"
+    Write-Host "    server: $($alignment.server_hash)"
+    Write-Host "    BP must deploy Option B — docs/BP_OPTION_B_HASH.md"
+    if (-not $AllowPlatformMismatch) {
+        throw "PLATFORM_MISMATCH: client hash != server hash. Re-run with -AllowPlatformMismatch for legacy API, or deploy server Option B."
+    }
+}
+
 $jsonOut = $response | ConvertTo-Json -Depth 6
 Write-Output $jsonOut
 Write-Host $jsonOut
 
 if ($response.anchor_id) {
+    $manifestPath = Save-BPIntegrityManifest `
+        -Payload $payload `
+        -AnchorId $response.anchor_id `
+        -ServerContentHash ([string]$response.content_hash)
+    Write-Host "  manifest:       $manifestPath"
+    $self = Test-BPIntegrity -Payload $payload -ExpectedHash $payload.content_hash
+    Write-Host "  integrity:        $($self.verdict)"
+
     $verifyLine = "Verify: https://branchlesspay.com/verify/$($response.anchor_id)"
     Write-Output $verifyLine
     Write-Host ""

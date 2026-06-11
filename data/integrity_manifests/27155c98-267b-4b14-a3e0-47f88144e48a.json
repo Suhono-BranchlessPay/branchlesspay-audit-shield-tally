@@ -1,0 +1,25 @@
+﻿{
+    "schema_version":  "1",
+    "anchor_id":  "27155c98-267b-4b14-a3e0-47f88144e48a",
+    "voucher_no":  "SAL-000005",
+    "canonical_json":  "{\"amount\":212.00,\"anchor_time\":\"2026-06-11T05:40:54.433Z\",\"currency\":\"INR\",\"event_type\":\"tally_voucher_saved\",\"metadata\":{\"company_name\":\"BranchlessPay Inc\",\"erp\":\"tally\",\"party_name\":\"Jamal PVT\",\"voucher_no\":\"SAL-000005\",\"voucher_type\":\"Sales\"},\"reference_id\":\"SAL-000005\",\"timestamp\":\"2026-06-11T05:40:54.433Z\",\"voucher_date\":\"2026-04-01\"}",
+    "content_hash":  "e28be4a6dfadce1ba676fa9cad883ca49d69b079c30d60af7aaae2e115ae2d61",
+    "server_content_hash":  "32500217723392d928b51c6b70a4d6fcffb4fccbbc7f4555cd1a156266463252",
+    "payload":  {
+                    "event_type":  "tally_voucher_saved",
+                    "reference_id":  "SAL-000005",
+                    "voucher_date":  "2026-04-01",
+                    "anchor_time":  "2026-06-11T05:40:54.433Z",
+                    "amount":  212.00,
+                    "currency":  "INR",
+                    "metadata":  {
+                                     "erp":  "tally",
+                                     "voucher_type":  "Sales",
+                                     "voucher_no":  "SAL-000005",
+                                     "party_name":  "Jamal PVT",
+                                     "company_name":  "BranchlessPay Inc"
+                                 },
+                    "timestamp":  "2026-06-11T05:40:54.433Z"
+                },
+    "saved_at_utc":  "2026-06-11T05:51:43.661Z"
+}

@@ -53,6 +53,11 @@ $scriptNames = @(
     "uninstall_tally_windows.ps1",
     "anchor_manual.ps1",
     "anchor_batch.ps1",
+    "bp_payload.ps1",
+    "verify_integrity.ps1",
+    "test_canonical_selftest.ps1",
+    "test_hash_alignment.ps1",
+    "backfill_integrity_manifests.ps1",
     "sync_daybook_from_tally.ps1",
     "start_json_shim.ps1",
     "import_m2_vouchers.ps1"

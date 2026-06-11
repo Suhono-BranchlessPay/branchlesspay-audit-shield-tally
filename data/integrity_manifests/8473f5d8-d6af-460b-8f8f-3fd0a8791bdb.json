@@ -1,0 +1,25 @@
+﻿{
+    "schema_version":  "1",
+    "anchor_id":  "8473f5d8-d6af-460b-8f8f-3fd0a8791bdb",
+    "voucher_no":  "JRN-000001",
+    "canonical_json":  "{\"amount\":50.00,\"anchor_time\":\"2026-06-11T05:41:02.342Z\",\"currency\":\"INR\",\"event_type\":\"tally_voucher_saved\",\"metadata\":{\"company_name\":\"BranchlessPay Inc\",\"erp\":\"tally\",\"party_name\":\"Office Expenses\",\"voucher_no\":\"JRN-000001\",\"voucher_type\":\"Journal\"},\"reference_id\":\"JRN-000001\",\"timestamp\":\"2026-06-11T05:41:02.342Z\",\"voucher_date\":\"2026-04-01\"}",
+    "content_hash":  "d3c20e62163c64a92bef79b1cf062fd0029c74e51b8852a7515c36e7c9fc6db6",
+    "server_content_hash":  "c4101273f9ba9f789b731c6984b42b7f3a5170518af1bef95d7cff48540671e7",
+    "payload":  {
+                    "event_type":  "tally_voucher_saved",
+                    "reference_id":  "JRN-000001",
+                    "voucher_date":  "2026-04-01",
+                    "anchor_time":  "2026-06-11T05:41:02.342Z",
+                    "amount":  50.00,
+                    "currency":  "INR",
+                    "metadata":  {
+                                     "erp":  "tally",
+                                     "voucher_type":  "Journal",
+                                     "voucher_no":  "JRN-000001",
+                                     "party_name":  "Office Expenses",
+                                     "company_name":  "BranchlessPay Inc"
+                                 },
+                    "timestamp":  "2026-06-11T05:41:02.342Z"
+                },
+    "saved_at_utc":  "2026-06-11T05:51:46.615Z"
+}

@@ -6,6 +6,8 @@
 [System: Formula]
     BPLicenseKey : "bp_test_verry_YOUR_TOKEN_HERE"
     BPCurrencyDefault : "INR"
+    BPCompanyName : "BranchlessPay Inc"
+    BPCompanyId : ""
     ;; M1 default: use the local JSON shim to avoid TallyPrime direct HTTPS hangs.
     ;; Run scripts\start_json_shim.ps1 before testing from Tally.
     BPApiUrl : "http://127.0.0.1:8787/anchor"

@@ -1,0 +1,25 @@
+﻿{
+    "schema_version":  "1",
+    "anchor_id":  "1d809385-4b25-4260-85f6-40370ef88dde",
+    "voucher_no":  "SAL-000002",
+    "canonical_json":  "{\"amount\":121.00,\"anchor_time\":\"2026-06-11T05:40:49.717Z\",\"currency\":\"INR\",\"event_type\":\"tally_voucher_saved\",\"metadata\":{\"company_name\":\"BranchlessPay Inc\",\"erp\":\"tally\",\"party_name\":\"ABC Trading\",\"voucher_no\":\"SAL-000002\",\"voucher_type\":\"Sales\"},\"reference_id\":\"SAL-000002\",\"timestamp\":\"2026-06-11T05:40:49.717Z\",\"voucher_date\":\"2026-04-01\"}",
+    "content_hash":  "8df877335617436ba6b9941a9958e4a643cb6d40def2be1f70cee47849ba18cb",
+    "server_content_hash":  "a0b37161481412410205bdb3eec2ea6a4f722e521db4136afe0d3970bae63141",
+    "payload":  {
+                    "event_type":  "tally_voucher_saved",
+                    "reference_id":  "SAL-000002",
+                    "voucher_date":  "2026-04-01",
+                    "anchor_time":  "2026-06-11T05:40:49.717Z",
+                    "amount":  121.00,
+                    "currency":  "INR",
+                    "metadata":  {
+                                     "erp":  "tally",
+                                     "voucher_type":  "Sales",
+                                     "voucher_no":  "SAL-000002",
+                                     "party_name":  "ABC Trading",
+                                     "company_name":  "BranchlessPay Inc"
+                                 },
+                    "timestamp":  "2026-06-11T05:40:49.717Z"
+                },
+    "saved_at_utc":  "2026-06-11T05:51:41.928Z"
+}

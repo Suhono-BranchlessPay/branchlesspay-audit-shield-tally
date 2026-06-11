@@ -1,0 +1,25 @@
+﻿{
+    "schema_version":  "1",
+    "anchor_id":  "58f58ff7-4d31-4efb-b859-d86671680e5d",
+    "voucher_no":  "REC-000001",
+    "canonical_json":  "{\"amount\":150.00,\"anchor_time\":\"2026-06-11T05:40:59.167Z\",\"currency\":\"INR\",\"event_type\":\"tally_voucher_saved\",\"metadata\":{\"company_name\":\"BranchlessPay Inc\",\"erp\":\"tally\",\"party_name\":\"Karera AR\",\"voucher_no\":\"REC-000001\",\"voucher_type\":\"Receipt\"},\"reference_id\":\"REC-000001\",\"timestamp\":\"2026-06-11T05:40:59.167Z\",\"voucher_date\":\"2026-04-01\"}",
+    "content_hash":  "10d3b895ade460daf92d89655c0c167227f51c4855b251fe7bcfedaa0a012e49",
+    "server_content_hash":  "ea83bf9165011321ce19458f0b8ff66b1d7eda9e93ec9c5242f68aa995e9698c",
+    "payload":  {
+                    "event_type":  "tally_voucher_saved",
+                    "reference_id":  "REC-000001",
+                    "voucher_date":  "2026-04-01",
+                    "anchor_time":  "2026-06-11T05:40:59.167Z",
+                    "amount":  150.00,
+                    "currency":  "INR",
+                    "metadata":  {
+                                     "erp":  "tally",
+                                     "voucher_type":  "Receipt",
+                                     "voucher_no":  "REC-000001",
+                                     "party_name":  "Karera AR",
+                                     "company_name":  "BranchlessPay Inc"
+                                 },
+                    "timestamp":  "2026-06-11T05:40:59.167Z"
+                },
+    "saved_at_utc":  "2026-06-11T05:51:45.425Z"
+}

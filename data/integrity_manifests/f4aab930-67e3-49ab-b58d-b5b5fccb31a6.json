@@ -1,0 +1,25 @@
+﻿{
+    "schema_version":  "1",
+    "anchor_id":  "f4aab930-67e3-49ab-b58d-b5b5fccb31a6",
+    "voucher_no":  "SAL-000006",
+    "canonical_json":  "{\"amount\":111.00,\"anchor_time\":\"2026-06-11T05:40:56.017Z\",\"currency\":\"INR\",\"event_type\":\"tally_voucher_saved\",\"metadata\":{\"company_name\":\"BranchlessPay Inc\",\"erp\":\"tally\",\"party_name\":\"Karera AR\",\"voucher_no\":\"SAL-000006\",\"voucher_type\":\"Sales\"},\"reference_id\":\"SAL-000006\",\"timestamp\":\"2026-06-11T05:40:56.017Z\",\"voucher_date\":\"2026-04-01\"}",
+    "content_hash":  "11e6c8152b7a765e587355741c1d406c404f0b91a6e0554d21e0c2fb4eee7fc9",
+    "server_content_hash":  "56bc1662b2ac54d3df90073cad367236de220ad1b113aab30f0d070c06afdebe",
+    "payload":  {
+                    "event_type":  "tally_voucher_saved",
+                    "reference_id":  "SAL-000006",
+                    "voucher_date":  "2026-04-01",
+                    "anchor_time":  "2026-06-11T05:40:56.017Z",
+                    "amount":  111.00,
+                    "currency":  "INR",
+                    "metadata":  {
+                                     "erp":  "tally",
+                                     "voucher_type":  "Sales",
+                                     "voucher_no":  "SAL-000006",
+                                     "party_name":  "Karera AR",
+                                     "company_name":  "BranchlessPay Inc"
+                                 },
+                    "timestamp":  "2026-06-11T05:40:56.017Z"
+                },
+    "saved_at_utc":  "2026-06-11T05:51:44.243Z"
+}

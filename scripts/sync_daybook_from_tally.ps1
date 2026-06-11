@@ -2,6 +2,7 @@
 # Run while Tally has BranchlessPay Inc open on port 9000.
 
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "bp_payload.ps1")
 $repoRoot = if ($PSScriptRoot) { Split-Path -Parent $PSScriptRoot } else { (Get-Location).Path }
 $outFile = Join-Path $repoRoot "data\daybook_vouchers.json"
 
@@ -26,6 +27,7 @@ $xml = @'
 
 $r = Invoke-WebRequest -Uri "http://127.0.0.1:9000" -Method POST -Body $xml -ContentType "text/xml" -UseBasicParsing -TimeoutSec 60
 [xml]$doc = $r.Content
+$companyName = "BranchlessPay Inc"
 $entries = @()
 
 foreach ($v in $doc.SelectNodes("//VOUCHER")) {
@@ -48,12 +50,16 @@ foreach ($v in $doc.SelectNodes("//VOUCHER")) {
     if (-not $amountNode) { continue }
     $amount = [Math]::Abs([decimal]$amountNode.InnerText)
 
+    $voucherNo = Format-BPVoucherReferenceId -VoucherType $type -VoucherNumber $ref
+
     $entries += [ordered]@{
         reference_id = $ref
+        voucher_no = $voucherNo
         voucher_type = $type
         party_name = $party
         amount = $amount
         date = "2026-04-01"
+        company_name = $companyName
         note = "Synced from Tally Day Book"
     }
 }
@@ -62,4 +68,4 @@ if ($entries.Count -eq 0) { throw "No vouchers parsed from Day Book export." }
 
 $entries | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $outFile -Encoding UTF8
 Write-Host "Wrote $($entries.Count) vouchers to $outFile" -ForegroundColor Green
-$entries | ForEach-Object { Write-Host ("  {0} #{1} {2} {3}" -f $_.voucher_type, $_.reference_id, $_.party_name, $_.amount) }
+$entries | ForEach-Object { Write-Host ("  {0} {1} {2} {3}" -f $_.voucher_type, $_.voucher_no, $_.party_name, $_.amount) }
